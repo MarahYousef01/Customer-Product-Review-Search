@@ -35,21 +35,24 @@ NEGATION_WORDS = {"no", "not", "nor", "never"}
 STOP_WORDS = set(ENGLISH_STOP_WORDS) - NEGATION_WORDS
 
 
-def preprocess_text(text):
-    """Normalize, tokenize, remove stop words, and stem text."""
-
+def tokenize(text):
+    """Shared Phase 1 normalization, before filtering or stemming."""
     text = str(text).lower()
 
     # Preserve negation in common English contractions.
     text = re.sub(r"n't\b", " not", text)
 
     # Keep English words and numeric/product-related tokens.
-    tokens = re.findall(r"[a-z0-9]+", text)
+    return re.findall(r"[a-z0-9]+", text)
 
+
+def preprocess_text(text, remove_stopwords=True):
+    """Phase 1 defaults, with an optional stopword comparison."""
+    tokens = tokenize(text)
     processed_tokens = []
 
     for token in tokens:
-        if token in STOP_WORDS:
+        if remove_stopwords and token in STOP_WORDS:
             continue
 
         # Remove single-letter noise but preserve numeric tokens.
