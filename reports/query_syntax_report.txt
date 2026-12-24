@@ -1,0 +1,82 @@
+CUSTOMER PRODUCT REVIEW SEARCH - PHASE 2 STEP 2
+QUERY SYNTAX, PROXIMITY, AND VALIDATION REPORT
+============================================================
+
+Supported Query Modes:
+  1. Quoted Exact Phrase:  "battery life"
+  2. Proximity (NEAR/k):   battery NEAR/3 life   (1 <= |p2 - p1| <= k, either order)
+  3. Boolean (Phase 1):    battery AND life | battery OR headphones | battery AND NOT headphones | NOT battery
+  4. Keyword TF-IDF:       wireless headphones sound quality
+
+Positional Verification (Real Documents):
+  R00136: battery=[23], life=[24], min_distance=1
+  R02908: battery=[495], life=[457], min_distance=38
+
+Query Execution Log:
+------------------------------------------------------------
+[Phrase (success)] query='"battery life"'
+  status=ok | mode=phrase | total_results=383
+  message: Found 383 exact phrase match(es).
+  sample: R00136, R00138, R00220, R00233, R00285
+
+[Phrase (test reversed order)] query='"life battery"'
+  status=ok | mode=phrase | total_results=4
+  message: Found 4 exact phrase match(es).
+  sample: R04985, R07057, R15584, R16403
+
+[Phrase (guaranteed fail)] query='"smell gasoline"'
+  status=ok | mode=phrase | total_results=0
+  message: No reviews contain that exact phrase in order.
+
+[Proximity (success)] query='battery NEAR/3 life'
+  status=ok | mode=proximity | total_results=389
+  message: Found 389 proximity match(es) within distance 3.
+  sample: R00136, R00138, R00220, R00233, R00285
+
+[Proximity (fail - far/missing)] query='gasoline NEAR/1 headphones'
+  status=ok | mode=proximity | total_results=0
+  message: No reviews contain both terms within distance 1.
+
+[Boolean AND] query='battery AND life'
+  status=ok | mode=boolean | total_results=432
+  message: Found 432 Boolean match(es).
+  sample: R00123, R00136, R00138, R00220, R00233
+
+[Boolean OR] query='battery OR headphones'
+  status=ok | mode=boolean | total_results=2100
+  message: Found 2100 Boolean match(es).
+  sample: R00005, R00007, R00008, R00013, R00032
+
+[Boolean AND NOT] query='battery AND NOT headphones'
+  status=ok | mode=boolean | total_results=1398
+  message: Found 1398 Boolean match(es).
+  sample: R00013, R00123, R00136, R00138, R00233
+
+[Keyword ranked (top 5)] query='wireless headphones sound quality'
+  status=ok | mode=keyword | total_results=4857
+  message: Showing top 5 of 4857 ranked match(es).
+  sample: R10809(0.5845), R00709(0.54), R08477(0.523), R04805(0.5135), R04999(0.4938)
+
+[Empty query] query=''
+  status=error | mode=None | total_results=0
+  message: Query cannot be empty. Please enter a keyword, phrase, Boolean, or proximity query.
+
+[Whitespace query] query='   '
+  status=error | mode=None | total_results=0
+  message: Query cannot be empty. Please enter a keyword, phrase, Boolean, or proximity query.
+
+[Invalid unmatched quote] query='"battery life'
+  status=error | mode=phrase | total_results=0
+  message: Invalid syntax: unmatched quotation mark ("). Example: "battery life"
+
+[Invalid empty quotes] query='""'
+  status=error | mode=phrase | total_results=0
+  message: Invalid syntax: quoted phrase cannot be empty.
+
+[Invalid NEAR syntax] query='battery NEAR/0 life'
+  status=error | mode=proximity | total_results=0
+  message: Invalid proximity distance: k in NEAR/k must be >= 1.
+
+[Invalid Boolean syntax] query='battery AND'
+  status=error | mode=boolean | total_results=0
+  message: Invalid Boolean syntax: incomplete expression (missing search term).

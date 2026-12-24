@@ -88,3 +88,39 @@ Use the same `data/processed/documents.csv` file for both Boolean Search and Ran
 - Keep `document_text` or `review_text` for displaying original review content.
 
 The preprocessing script checks that at least 100 searchable documents remain.
+## Phase 2 — Step 2: Advanced Query Syntax (`src/query_parser.py`)
+
+Adds quoted exact-phrase search, proximity search (`NEAR/k`), and query validation while preserving Phase 1 Boolean and TF-IDF ranked search.
+
+### Supported Query Syntax
+| Mode | Syntax Example | Notes |
+|---|---|---|
+| Quoted Exact Phrase | `"battery life"` | Calls `phrase_search` from `src/positional_index.py` to check adjacency in order using zero-based positions (stopwords retained, no stemming). |
+| Proximity Search (Ch. 4) | `battery NEAR/3 life` | Uses positional postings; intersects candidate doc IDs first, then checks `1 <= \|pos(term2) - pos(term1)\| <= k` in either order (`k >= 1`). |
+| Boolean Search (Phase 1) | `battery AND life`, `battery OR headphones`, `battery AND NOT headphones`, `NOT battery` | Preserves Phase 1 set operations over `processed_text` (`NOT > AND > OR`). Uppercase operators trigger Boolean in `auto` mode; case-insensitive in explicit `boolean` mode. |
+| Keyword Ranked Search | `wireless headphones sound quality` | Preserves Phase 1 TF-IDF + cosine similarity ranking over `processed_text` and returns top-`k` results. |
+
+### Recorded Test Results (`reports/query_syntax_report.txt`)
+- Exact phrase success: `"battery life"` → `383` matches (includes `R00136`, excludes `R02908`).
+- Exact phrase reversed order: `"life battery"` → `4` matches (demonstrates order sensitivity).
+- Exact phrase fail: `"smell gasoline"` → `0` matches.
+- Proximity success: `battery NEAR/3 life` → `389` matches (includes `R00136`, excludes `R02908` where min distance is `38`).
+- Proximity fail: `gasoline NEAR/1 headphones` → `0` matches.
+- Boolean (Phase 1): `battery AND life` → `432`, `battery OR headphones` → `2100`, `battery AND NOT headphones` → `1398`.
+- Keyword ranked (Phase 1): `wireless headphones sound quality` → `4857` matches; top result `R10809` (`0.5845`).
+- Empty & invalid syntax (`""`, `"   "`, `"battery life`, `""`, `battery NEAR/0 life`, `battery AND`): all return `status="error"` with descriptive messages and no crash.
+
+### Run Tests & Web UI Integration
+```powershell
+python test_query_parser.py
+```
+
+```python
+from src.query_parser import SearchEngine
+
+engine = SearchEngine()  # initialize once at startup
+response = engine.search('"battery life"', mode="auto", top_k=5)
+# Keys: status, mode, query, parsed_terms, total_results, doc_ids, results, message
+```
+
+AI assistance: Google Gemini helped design, implement, test, and document Step 2 (`src/query_parser.py` and `test_query_parser.py`).
