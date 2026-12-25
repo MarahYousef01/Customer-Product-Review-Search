@@ -1,0 +1,26 @@
+query_id,query,Rank,doc_id,title,Similarity Score
+Q1,battery life,1,R05569,Best battery life of any I’ve had.,0.6966
+Q1,battery life,2,R09976,The battery life,0.6825
+Q1,battery life,3,R10526,Long battery life,0.6386
+Q1,battery life,4,R07914,Five Stars,0.5975
+Q1,battery life,5,R08192,Great buy,0.5781
+Q2,headphones sound quality,1,R10809,Great headphones,0.7301
+Q2,headphones sound quality,2,R00709,Headphones,0.6745
+Q2,headphones sound quality,3,R08477,Good headphones for work.,0.6532
+Q2,headphones sound quality,4,R04805,👍🏿,0.6413
+Q2,headphones sound quality,5,R04999,great headphones,0.6168
+Q3,laptop backpack,1,R01262,Great Backpack!,0.7228
+Q3,laptop backpack,2,R19904,Great,0.6506
+Q3,laptop backpack,3,R00741,Great Backpack,0.6358
+Q3,laptop backpack,4,R02208,Sturdy backpack,0.613
+Q3,laptop backpack,5,R10286,Lightweight and Gets the Job Done,0.6027
+Q4,phone charger,1,R05024,Phone charger,0.7237
+Q4,phone charger,2,R18290,Great Charger,0.6893
+Q4,phone charger,3,R14218,Works like a charm and a lot less expensive than apple charger,0.6195
+Q4,phone charger,4,R19421,Perfect charger for iPhone.,0.6069
+Q4,phone charger,5,R14618,Works great!,0.5987
+Q5,gasoline smell,1,R00295,Nice cover for my Kindle,0.3876
+Q5,gasoline smell,2,R00586,carry bag set,0.3643
+Q5,gasoline smell,3,R00001,Smells like gasoline! Going back!,0.327
+Q5,gasoline smell,4,R14994,doesn't fit Kindle keyboard,0.2821
+Q5,gasoline smell,5,R10548,Five Stars,0.2777

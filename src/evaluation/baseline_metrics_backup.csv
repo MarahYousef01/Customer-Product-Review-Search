@@ -1,0 +1,7 @@
+query_id,query,Relevant Retrieved,Total Judged Relevant,Precision@5,Recall@5,F1@5
+Q1,battery life,4,5,0.8,0.8,0.8
+Q2,headphones sound quality,3,4,0.6,0.75,0.6667
+Q3,laptop backpack,5,6,1.0,0.8333,0.9091
+Q4,phone charger,2,3,0.4,0.6667,0.5
+Q5,gasoline smell,2,2,0.4,1.0,0.5714
+MEAN,All Queries,,,0.64,0.81,0.6894
