@@ -1,0 +1,51 @@
+﻿query_id,run_type,query_text,rank,doc_id,title,similarity_score,is_judged_relevant
+Q1,Original,battery life,1,R05569,Best battery life of any I’ve had.,0.6966,1
+Q1,Original,battery life,2,R09976,The battery life,0.6825,0
+Q1,Original,battery life,3,R10526,Long battery life,0.6386,0
+Q1,Original,battery life,4,R07914,Five Stars,0.5975,1
+Q1,Original,battery life,5,R08192,Great buy,0.5781,1
+Q1,Reformulated,battery life battery,1,R08273,Battery,0.754,0
+Q1,Reformulated,battery life battery,2,R09976,The battery life,0.6447,0
+Q1,Reformulated,battery life battery,3,R00915,Battery life sucks,0.6198,0
+Q1,Reformulated,battery life battery,4,R05569,Best battery life of any I’ve had.,0.6143,1
+Q1,Reformulated,battery life battery,5,R10526,Long battery life,0.6033,0
+Q2,Original,headphones sound quality,1,R10809,Great headphones,0.7301,1
+Q2,Original,headphones sound quality,2,R00709,Headphones,0.6745,0
+Q2,Original,headphones sound quality,3,R08477,Good headphones for work.,0.6532,1
+Q2,Original,headphones sound quality,4,R04805,👍🏿,0.6413,0
+Q2,Original,headphones sound quality,5,R04999,great headphones,0.6168,1
+Q2,Reformulated,headphones sound quality audio,1,R14243,Great sound,0.63,0
+Q2,Reformulated,headphones sound quality audio,2,R10809,Great headphones,0.5811,1
+Q2,Reformulated,headphones sound quality audio,3,R00709,Headphones,0.5369,0
+Q2,Reformulated,headphones sound quality audio,4,R08477,Good headphones for work.,0.5199,1
+Q2,Reformulated,headphones sound quality audio,5,R04805,👍🏿,0.5105,0
+Q3,Original,laptop backpack,1,R01262,Great Backpack!,0.7228,0
+Q3,Original,laptop backpack,2,R19904,Great,0.6506,0
+Q3,Original,laptop backpack,3,R00741,Great Backpack,0.6358,0
+Q3,Original,laptop backpack,4,R02208,Sturdy backpack,0.613,1
+Q3,Original,laptop backpack,5,R10286,Lightweight and Gets the Job Done,0.6027,1
+Q3,Reformulated,laptop backpack laptop computer backpack,1,R01262,Great Backpack!,0.6955,0
+Q3,Reformulated,laptop backpack laptop computer backpack,2,R19904,Great,0.626,0
+Q3,Reformulated,laptop backpack laptop computer backpack,3,R00741,Great Backpack,0.6118,0
+Q3,Reformulated,laptop backpack laptop computer backpack,4,R02208,Sturdy backpack,0.5899,1
+Q3,Reformulated,laptop backpack laptop computer backpack,5,R10286,Lightweight and Gets the Job Done,0.5799,1
+Q4,Original,phone charger,1,R05024,Phone charger,0.7237,1
+Q4,Original,phone charger,2,R18290,Great Charger,0.6893,1
+Q4,Original,phone charger,3,R14218,Works like a charm and a lot less expensive than apple charger,0.6195,0
+Q4,Original,phone charger,4,R19421,Perfect charger for iPhone.,0.6069,1
+Q4,Original,phone charger,5,R14618,Works great!,0.5987,0
+Q4,Reformulated,phone charger charging cable,1,R18290,Great Charger,0.6449,1
+Q4,Reformulated,phone charger charging cable,2,R07974,Cable,0.5933,0
+Q4,Reformulated,phone charger charging cable,3,R07986,Cable,0.5749,0
+Q4,Reformulated,phone charger charging cable,4,R05024,Phone charger,0.5507,1
+Q4,Reformulated,phone charger charging cable,5,R14218,Works like a charm and a lot less expensive than apple charger,0.5375,0
+Q5,Original,gasoline smell,1,R00295,Nice cover for my Kindle,0.3876,0
+Q5,Original,gasoline smell,2,R00586,carry bag set,0.3643,0
+Q5,Original,gasoline smell,3,R00001,Smells like gasoline! Going back!,0.327,1
+Q5,Original,gasoline smell,4,R14994,doesn't fit Kindle keyboard,0.2821,0
+Q5,Original,gasoline smell,5,R10548,Five Stars,0.2777,0
+Q5,Reformulated,gasoline smell gasoline odor,1,R00586,carry bag set,0.2937,0
+Q5,Reformulated,gasoline smell gasoline odor,2,R00001,Smells like gasoline! Going back!,0.2932,1
+Q5,Reformulated,gasoline smell gasoline odor,3,R00295,Nice cover for my Kindle,0.2095,0
+Q5,Reformulated,gasoline smell gasoline odor,4,R00608,computer carry bag,0.1921,0
+Q5,Reformulated,gasoline smell gasoline odor,5,R14994,doesn't fit Kindle keyboard,0.1525,0

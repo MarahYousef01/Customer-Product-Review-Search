@@ -1,0 +1,30 @@
+query_id,doc_id,relevance,review_note
+Q1,R00136,1,Review explicitly mentions very good battery life.
+Q1,R05569,1,Review directly discusses battery life over several weeks.
+Q1,R09976,0,Review discusses apps and does not discuss battery performance.
+Q1,R10526,0,Review text says the sound is awesome and does not discuss battery life; title alone is insufficient.
+Q1,R07914,1,Review explicitly says great battery life.
+Q1,R08192,1,Review explicitly says battery life is great.
+Q2,R00005,1,Review explicitly discusses sound and bass quality of headphones.
+Q2,R10809,1,"Review discusses headphone quality, though briefly."
+Q2,R00709,0,Review says headphones work but does not assess sound quality.
+Q2,R08477,1,Review explicitly mentions good quality sound.
+Q2,R04805,0,Review only says headphones have been great and does not specify sound quality.
+Q2,R04999,1,Review explicitly mentions quality sound and theater quality.
+Q3,R00004,1,Review explicitly says the backpack carries a laptop and schoolbooks.
+Q3,R01262,0,Review discusses a backpack but does not establish laptop use.
+Q3,R19904,0,Review only says the backpack is great and does not establish laptop use.
+Q3,R00741,0,Review discusses a backpack but does not establish laptop use.
+Q3,R02208,1,Review explicitly says it is perfect for a laptop or device.
+Q3,R10286,1,Review explicitly discusses transporting laptops.
+Q4,R00248,1,"Review is explicitly about a phone charger, even though it stopped working."
+Q4,R05024,1,"Review is explicitly about phone chargers, even though they stopped working."
+Q4,R18290,1,Review says the charger charges a phone and tablet.
+Q4,R14218,0,"Review discusses a MacBook Air charger, not a phone charger."
+Q4,R19421,1,Review explicitly mentions chargers for an iPhone.
+Q4,R14618,0,Review discusses an unspecified factory charger and does not establish phone charging.
+Q5,R00001,1,Review explicitly states that the product reeks of gasoline.
+Q5,R00295,0,"Review mentions faux-leather/plastic/rubbery smell, not gasoline or fuel."
+Q5,R00586,0,Review mentions an unpleasant bag smell but does not identify gasoline or fuel.
+Q5,R14994,0,Review mentions an unspecified smell but does not identify gasoline or fuel.
+Q5,R10548,0,Review says it did not have a bad smell and does not mention gasoline or fuel.

@@ -1,0 +1,6 @@
+query_id,original_query,reformulated_query,information_need
+Q1,battery life,battery life battery,Reviews discussing battery performance and how long a battery lasts
+Q2,headphones sound quality,headphones sound quality audio,Reviews discussing headphone audio and sound quality
+Q3,laptop backpack,laptop backpack laptop computer backpack,Reviews about bags or backpacks designed to carry laptops
+Q4,phone charger,phone charger charging cable,Reviews about phone charging devices and adapters
+Q5,gasoline smell,gasoline smell gasoline odor,Reviews mentioning gasoline or fuel-like smells

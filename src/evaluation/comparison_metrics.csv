@@ -1,0 +1,13 @@
+﻿query_id,run_type,query_text,retrieved_count,top5_doc_ids,relevant_retrieved_count,total_judged_relevant,relevant_retrieved_doc_ids,Precision@5,Recall@5_pool,F1@5
+Q1,Original,battery life,5,R05569 | R09976 | R10526 | R07914 | R08192,3,4,R05569 | R07914 | R08192,0.6,0.75,0.6667
+Q1,Reformulated,battery life battery,5,R08273 | R09976 | R00915 | R05569 | R10526,1,4,R05569,0.2,0.25,0.2222
+Q2,Original,headphones sound quality,5,R10809 | R00709 | R08477 | R04805 | R04999,3,4,R10809 | R08477 | R04999,0.6,0.75,0.6667
+Q2,Reformulated,headphones sound quality audio,5,R14243 | R10809 | R00709 | R08477 | R04805,2,4,R10809 | R08477,0.4,0.5,0.4444
+Q3,Original,laptop backpack,5,R01262 | R19904 | R00741 | R02208 | R10286,2,3,R02208 | R10286,0.4,0.6667,0.5
+Q3,Reformulated,laptop backpack laptop computer backpack,5,R01262 | R19904 | R00741 | R02208 | R10286,2,3,R02208 | R10286,0.4,0.6667,0.5
+Q4,Original,phone charger,5,R05024 | R18290 | R14218 | R19421 | R14618,3,4,R05024 | R18290 | R19421,0.6,0.75,0.6667
+Q4,Reformulated,phone charger charging cable,5,R18290 | R07974 | R07986 | R05024 | R14218,2,4,R18290 | R05024,0.4,0.5,0.4444
+Q5,Original,gasoline smell,5,R00295 | R00586 | R00001 | R14994 | R10548,1,1,R00001,0.2,1.0,0.3333
+Q5,Reformulated,gasoline smell gasoline odor,5,R00586 | R00001 | R00295 | R00608 | R14994,1,1,R00001,0.2,1.0,0.3333
+MEAN,Original,Mean across five queries,,,,,,0.48,0.7833,0.5667
+MEAN,Reformulated,Mean across five queries,,,,,,0.32,0.5833,0.3889
