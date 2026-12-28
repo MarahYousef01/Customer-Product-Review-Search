@@ -34,24 +34,26 @@
       <p class="page-subtitle">
         Baseline against reformulated query comparison across the top five retrieved product reviews.
       </p>
-      <div class="placeholder-banner" role="note">
-        <span class="placeholder-dot" aria-hidden="true"></span>
-        <span>Visual placeholders shown — connect backend evaluation module to populate real Precision@5, Recall@5, and F1@5 metrics.</span>
+
+      <div id="eval-experiment-switcher" class="mode-pills" role="group" aria-label="Evaluation method selector">
+        <button type="button" id="exp-team-btn" class="pill-btn active" data-eval-experiment="team" aria-pressed="true">
+          Manual Query Reformulation
+        </button>
+        <button type="button" id="exp-synonym-btn" class="pill-btn" data-eval-experiment="synonym" aria-pressed="false">
+          Automatic Synonym Expansion
+        </button>
       </div>
     </section>
 
     <section id="eval-query-context" class="eval-context-bar" aria-label="Evaluated query context">
       <div>
-        <span>Query <strong id="eval-active-query">[evaluation query placeholder]</strong>, relevant documents </span>
-        <strong id="eval-relevant-docs">[Relevant Doc IDs placeholder]</strong>
+        <span>Query <strong id="eval-active-query">--</strong>, relevant documents </span>
+        <strong id="eval-relevant-docs">--</strong>
       </div>
       <div>
         <label for="eval-query-select" class="sr-only">Select evaluation query</label>
         <select id="eval-query-select" class="input-field" style="padding: 8px 14px; font-size: 0.9rem;">
-          <option value="[evaluation query placeholder]">Select evaluation query (placeholder)</option>
-          <option value="wireless headphones battery">Query 1: wireless headphones battery</option>
-          <option value="bluetooth speaker waterproof">Query 2: bluetooth speaker waterproof</option>
-          <option value="usb c fast charger">Query 3: usb c fast charger</option>
+          <option value="">Loading evaluation queries&hellip;</option>
         </select>
       </div>
     </section>
@@ -60,24 +62,24 @@
       <article class="card kpi-card">
         <h2 class="kpi-label">Precision@5</h2>
         <p id="precision-at-5-value" class="kpi-value">--</p>
-        <p id="precision-at-5-baseline" class="kpi-sub">Baseline: --</p>
+        <p id="precision-at-5-baseline" class="kpi-sub">Original: --</p>
       </article>
 
       <article class="card kpi-card">
-        <h2 class="kpi-label">Recall@5</h2>
+        <h2 class="kpi-label">Recall@5 (pool)</h2>
         <p id="recall-at-5-value" class="kpi-value">--</p>
-        <p id="recall-at-5-baseline" class="kpi-sub">Baseline: --</p>
+        <p id="recall-at-5-baseline" class="kpi-sub">Original: --</p>
       </article>
 
       <article class="card kpi-card">
         <h2 class="kpi-label">F1@5</h2>
         <p id="f1-at-5-value" class="kpi-value">--</p>
-        <p id="f1-at-5-baseline" class="kpi-sub">Baseline: --</p>
+        <p id="f1-at-5-baseline" class="kpi-sub">Original: --</p>
       </article>
     </section>
 
     <section id="eval-comparison-card" class="card" aria-labelledby="eval-table-heading">
-      <h2 id="eval-table-heading" class="sr-only">Top five retrieved documents comparison</h2>
+      <h2 id="eval-table-heading" class="card-title">Top five retrieved documents</h2>
       <div class="data-table-wrap">
         <table id="eval-comparison-table" class="data-table">
           <thead>
@@ -90,25 +92,13 @@
             <tr>
               <td><strong>Baseline</strong></td>
               <td>
-                <div id="eval-baseline-docs" class="doc-badge-row">
-                  <span class="doc-badge is-relevant" title="Relevant placeholder">REV-1</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-2</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-3</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-4</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-5</span>
-                </div>
+                <div id="eval-baseline-docs" class="doc-badge-row"></div>
               </td>
             </tr>
             <tr>
               <td><strong>Reformulated</strong></td>
               <td>
-                <div id="eval-reformulated-docs" class="doc-badge-row">
-                  <span class="doc-badge is-relevant" title="Relevant placeholder">REV-1</span>
-                  <span class="doc-badge is-relevant" title="Relevant placeholder">REV-6</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-2</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-3</span>
-                  <span class="doc-badge" title="Non-relevant placeholder">REV-4</span>
-                </div>
+                <div id="eval-reformulated-docs" class="doc-badge-row"></div>
               </td>
             </tr>
           </tbody>
@@ -118,11 +108,15 @@
       <div class="legend-row" aria-label="Relevance indicator legend">
         <span class="legend-item">
           <span class="legend-swatch is-relevant" aria-hidden="true"></span>
-          <span>Relevant document (highlighted)</span>
+          <span>Relevant</span>
         </span>
         <span class="legend-item">
-          <span class="legend-swatch" aria-hidden="true"></span>
-          <span>Non-relevant document</span>
+          <span class="legend-swatch is-non-relevant" aria-hidden="true"></span>
+          <span>Non-relevant</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch is-unjudged" aria-hidden="true"></span>
+          <span>Unjudged</span>
         </span>
       </div>
     </section>
@@ -130,10 +124,10 @@
 
   <footer class="site-footer">
     <span>Customer Product Review Search — Information Retrieval Project</span>
-    <span>Evaluation View (Frontend Prototype)</span>
+    <span>Evaluation</span>
   </footer>
 
   <script src="js/common.js"></script>
-  <script src="js/evaluation.js"></script>
+  <script src="js/evaluation.js?v=3"></script>
 </body>
 </html>

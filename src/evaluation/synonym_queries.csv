@@ -1,0 +1,6 @@
+﻿query_id,original_query,reformulated_query,added_terms,applied_rules,information_need
+Q1,battery life,battery life runtime endurance,runtime | endurance,"battery life -> runtime, endurance",Reviews discussing battery performance and duration
+Q2,headphones sound quality,headphones sound quality audio clarity earphones headset,audio | clarity | earphones | headset,"sound quality -> audio, clarity ; headphones -> earphones, headset",Reviews discussing headphone audio and sound quality
+Q3,laptop backpack,laptop backpack notebook bag rucksack,notebook | bag | rucksack,"laptop -> notebook ; backpack -> bag, rucksack",Reviews about laptop bags and backpacks
+Q4,phone charger,phone charger smartphone mobile adapter,smartphone | mobile | adapter,"phone -> smartphone, mobile ; charger -> adapter",Reviews about phone charging and chargers
+Q5,gasoline smell,gasoline smell fuel petrol odor scent,fuel | petrol | odor | scent,"gasoline -> fuel, petrol ; smell -> odor, scent",Reviews mentioning gasoline or fuel-like smells

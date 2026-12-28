@@ -306,16 +306,30 @@ button:disabled {
   color: var(--text-muted);
 }
 
+.grid-2 > .card,
+.grid-3 > .card {
+  margin-top: 0;
+}
+
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: var(--space-5);
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--space-5);
+}
+
+.query-textarea {
+  resize: vertical;
+  min-height: 54px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 /* Feature Navigation Cards (Home) */
@@ -460,6 +474,157 @@ button:disabled {
 
 .search-bar-input::placeholder {
   color: var(--text-subtle);
+}
+
+/* Search Options Bar (Top-K & Reformulation Toggle) */
+.search-options-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.search-options-bar .mode-pills {
+  margin-top: 0;
+}
+
+.ranked-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ranked-controls.is-disabled-group {
+  opacity: 0.55;
+}
+
+.control-inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.compact-select {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-input);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.compact-select:focus {
+  outline: none;
+  border-color: var(--accent-red);
+  box-shadow: var(--shadow-focus);
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-card);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-pill input[type="checkbox"] {
+  accent-color: var(--accent-red);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.reformulation-banner {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.reformulation-banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.reformulation-banner-queries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.88rem;
+  color: var(--text-body);
+}
+
+.reformulation-banner-queries code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-heading);
+}
+
+.match-location-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--accent-gold-border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-gold-strong);
+}
+
+.preview-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.expansion-rules-box {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-control);
+}
+
+.expansion-rules-list {
+  margin: var(--space-2) 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-body);
+}
+
+.expansion-rules-list code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+.trace-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
 /* Mode Pills (Ranked, Boolean, Exact phrase, Proximity) */
@@ -1244,7 +1409,7 @@ button:disabled {
 .kpi-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .kpi-label {
@@ -1571,18 +1736,18 @@ button:disabled {
 }
 
 .evaluation-document.is-relevant {
-  background: var(--status-success-bg);
-  border-color: var(--status-success-border);
+  background: #dcfce7;
+  border-color: #86c99b;
 }
 
 .evaluation-document.is-non-relevant {
-  background: var(--status-neutral-bg);
-  border-color: var(--status-neutral-border);
+  background: #fee2e2;
+  border-color: #f0a0a0;
 }
 
 .evaluation-document.is-unjudged {
-  background: var(--bg-highlight);
-  border-color: var(--accent-gold-border);
+  background: #fef3c7;
+  border-color: #eac45d;
 }
 
 .evaluation-document small {
@@ -1623,23 +1788,27 @@ button:disabled {
   align-items: center;
   padding: 3px 8px;
   border-radius: 6px;
+  border: 1px solid transparent;
   font-size: 0.72rem;
   font-weight: 700;
 }
 
 .evaluation-relevance-label.is-relevant {
-  background: #d8efe0;
-  color: var(--status-success-text);
+  background: #dcfce7;
+  border-color: #86c99b;
+  color: #166534;
 }
 
 .evaluation-relevance-label.is-non-relevant {
-  background: #e5e8ec;
-  color: var(--text-muted);
+  background: #fee2e2;
+  border-color: #f0a0a0;
+  color: #b91c1c;
 }
 
 .evaluation-relevance-label.is-unjudged {
-  background: #f5e6ba;
-  color: var(--accent-gold-strong);
+  background: #fef3c7;
+  border-color: #eac45d;
+  color: #92600a;
 }
 
 .legend-row {
@@ -1669,18 +1838,18 @@ button:disabled {
 }
 
 .legend-swatch.is-relevant {
-  background: var(--status-success-bg);
-  border-color: var(--status-success-border);
+  background: #dcfce7;
+  border-color: #86c99b;
 }
 
 .legend-swatch.is-non-relevant {
-  background: var(--status-neutral-bg);
-  border-color: var(--status-neutral-border);
+  background: #fee2e2;
+  border-color: #f0a0a0;
 }
 
 .legend-swatch.is-unjudged {
-  background: var(--bg-highlight);
-  border-color: var(--accent-gold-border);
+  background: #fef3c7;
+  border-color: #eac45d;
 }
 
 /* Overall Evaluation Chart, Summary Table & Methodology */
@@ -1860,7 +2029,8 @@ button:disabled {
   .grid-2,
   .query-compare-box,
   .phrase-verify-row,
-  .evaluation-query-grid {
+  .evaluation-query-grid,
+  .trace-steps {
     grid-template-columns: 1fr;
   }
 }

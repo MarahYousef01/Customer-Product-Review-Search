@@ -34,29 +34,25 @@
       <p class="page-subtitle">
         Positional index saved as JSON, compressed with gzip, and verified for lossless restoration.
       </p>
-      <div class="placeholder-banner" role="note">
-        <span class="placeholder-dot" aria-hidden="true"></span>
-        <span>Visual placeholders shown — connect backend compression stats to populate real sizes and ratios.</span>
-      </div>
     </section>
 
     <section class="grid-3" aria-label="Compression metrics summary">
       <article class="card kpi-card">
         <h2 class="kpi-label">Compression ratio</h2>
         <p id="compression-ratio-value" class="kpi-value">-- : 1</p>
-        <p class="kpi-sub">Original size / compressed size (placeholder)</p>
+        <p class="kpi-sub">Original size / compressed size</p>
       </article>
 
       <article class="card kpi-card">
         <h2 class="kpi-label">Space saved</h2>
-        <p id="space-saved-value" class="kpi-value">--.--%</p>
-        <p class="kpi-sub">Storage reduction percentage (placeholder)</p>
+        <p id="space-saved-value" class="kpi-value">--%</p>
+        <p class="kpi-sub">Storage reduction percentage</p>
       </article>
 
       <article class="card kpi-card">
         <h2 class="kpi-label">Integrity check</h2>
-        <p id="lossless-status-value" class="kpi-value">Pending</p>
-        <p id="lossless-status-detail" class="kpi-sub">Lossless restoration status — awaiting backend check</p>
+        <p id="lossless-status-value" class="kpi-value">Loading&hellip;</p>
+        <p id="lossless-status-detail" class="kpi-sub">Verifying lossless restoration</p>
       </article>
     </section>
 
@@ -66,27 +62,27 @@
       <div class="bar-group mt-4">
         <div class="bar-header">
           <span class="bar-label">Original index (JSON)</span>
-          <span id="original-size-value" class="bar-value">-- KB (placeholder)</span>
+          <span id="original-size-value" class="bar-value">--</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Original index size placeholder" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-          <div id="original-size-bar" class="progress-fill is-gold" style="width: 100%;"></div>
+        <div class="progress-track" role="progressbar" aria-label="Original index size" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div id="original-size-bar" class="progress-fill is-gold" style="width: 0%;"></div>
         </div>
       </div>
 
       <div class="bar-group">
         <div class="bar-header">
           <span class="bar-label">Compressed index (gzip)</span>
-          <span id="compressed-size-value" class="bar-value">-- KB (placeholder)</span>
+          <span id="compressed-size-value" class="bar-value">--</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Compressed index size placeholder" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
-          <div id="compressed-size-bar" class="progress-fill is-red" style="width: 35%;"></div>
+        <div class="progress-track" role="progressbar" aria-label="Compressed index size" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div id="compressed-size-bar" class="progress-fill is-red" style="width: 0%;"></div>
         </div>
       </div>
 
       <div class="action-row">
         <button type="button" id="refresh-compression-btn" class="btn btn-secondary">Refresh metrics</button>
         <span id="compression-status-note" class="card-caption" style="margin: 0;" aria-live="polite">
-          Bar proportions are illustrative placeholders until populated by the backend.
+          Loading measured index sizes and lossless verification&hellip;
         </span>
       </div>
     </section>
@@ -94,7 +90,7 @@
 
   <footer class="site-footer">
     <span>Customer Product Review Search — Information Retrieval Project</span>
-    <span>Index Compression View (Frontend Prototype)</span>
+    <span>Index Compression</span>
   </footer>
 
   <script src="js/common.js"></script>

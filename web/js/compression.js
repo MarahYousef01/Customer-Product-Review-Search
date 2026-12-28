@@ -300,7 +300,7 @@
 
 
     // Request actual compression metrics
-    async function loadMetrics() {
+    async function loadMetrics(forceRefresh = false) {
 
       refreshButton.disabled = true;
 
@@ -315,8 +315,12 @@
 
       try {
 
+        const url = forceRefresh
+          ? "/api/compression/metrics?refresh=true"
+          : "/api/compression/metrics";
+
         const response = await fetch(
-          "/api/compression/metrics",
+          url,
           {
             cache: "no-store"
           }
@@ -433,56 +437,17 @@
     }
 
 
-    // Remove visual placeholders
-    document.querySelectorAll(".placeholder-banner")
-      .forEach(function (element) {
-
-        element.remove();
-
-      });
-
-    document.querySelectorAll(".kpi-sub")
-      .forEach(function (element) {
-
-        element.textContent =
-          element.textContent.replace(
-            " (placeholder)",
-            ""
-          );
-
-      });
-
-    originalBar.parentElement.setAttribute(
-      "aria-label",
-      "Original index size"
-    );
-
-    compressedBar.parentElement.setAttribute(
-      "aria-label",
-      "Compressed index size"
-    );
-
-    document.querySelectorAll(".site-footer span")
-      .forEach(function (element) {
-
-        element.textContent =
-          element.textContent.replace(
-            " (Frontend Prototype)",
-            ""
-          );
-
-      });
-
-
     // Refresh metrics on demand
     refreshButton.addEventListener(
       "click",
-      loadMetrics
+      function () {
+        loadMetrics(true);
+      }
     );
 
 
     // Load actual metrics when the page opens
-    loadMetrics();
+    loadMetrics(false);
 
   });
 

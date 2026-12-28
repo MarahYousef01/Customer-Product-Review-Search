@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -34,7 +34,6 @@
       <p class="page-subtitle">
         Query Amazon Electronics customer reviews using Ranked, Boolean, Exact Phrase, or Proximity retrieval.
       </p>
-      
     </section>
 
     <section aria-label="Search controls">
@@ -51,17 +50,36 @@
         <button type="submit" id="search-submit-btn" class="btn btn-primary">Search</button>
       </form>
 
-      <div id="search-mode-group" class="mode-pills" role="group" aria-label="Search modes">
-        <button type="button" id="mode-ranked" class="pill-btn active" data-search-mode="ranked" aria-pressed="true">Ranked</button>
-        <button type="button" id="mode-boolean" class="pill-btn" data-search-mode="boolean" aria-pressed="false">Boolean</button>
-        <button type="button" id="mode-phrase" class="pill-btn" data-search-mode="phrase" aria-pressed="false">Exact phrase</button>
-        <button type="button" id="mode-proximity" class="pill-btn" data-search-mode="proximity" aria-pressed="false">Proximity</button>
+      <div class="search-options-bar">
+        <div id="search-mode-group" class="mode-pills" role="group" aria-label="Search modes">
+          <button type="button" id="mode-ranked" class="pill-btn active" data-search-mode="ranked" aria-pressed="true">Ranked</button>
+          <button type="button" id="mode-boolean" class="pill-btn" data-search-mode="boolean" aria-pressed="false">Boolean</button>
+          <button type="button" id="mode-phrase" class="pill-btn" data-search-mode="phrase" aria-pressed="false">Exact phrase</button>
+          <button type="button" id="mode-proximity" class="pill-btn" data-search-mode="proximity" aria-pressed="false">Proximity</button>
+        </div>
+
+        <div id="ranked-options-group" class="ranked-controls" aria-label="Ranked search options">
+          <label for="search-top-k" class="control-inline-label">
+            <span>Top-K:</span>
+            <select id="search-top-k" class="compact-select" aria-label="Select ranked retrieval cutoff Top-K">
+              <option value="5">Top 5</option>
+              <option value="10" selected>Top 10</option>
+              <option value="20">Top 20</option>
+              <option value="50">Top 50</option>
+            </select>
+          </label>
+
+          <label for="search-reformulate-toggle" class="toggle-pill" id="reformulate-toggle-label">
+            <input type="checkbox" id="search-reformulate-toggle" />
+            <span>Automatic synonym expansion</span>
+          </label>
+        </div>
       </div>
 
       <div id="query-syntax-examples" class="syntax-box">
         <div class="syntax-header">
           <h2 class="syntax-title">Query syntax examples</h2>
-          <span id="search-mode-hint" class="card-caption" style="margin: 0;">Ranked mode scores reviews by term relevance.</span>
+          <span id="search-mode-hint" class="card-caption" style="margin: 0;">Ranked search uses TF-IDF and Cosine Similarity.</span>
         </div>
         <div class="syntax-chips">
           <button type="button" class="syntax-chip" data-example-mode="ranked" data-example-query="wireless headphones battery life">
@@ -72,14 +90,27 @@
             <span>Boolean:</span>
             <code>bluetooth AND speaker AND NOT static</code>
           </button>
-          <button type="button" class="syntax-chip" data-example-mode="phrase" data-example-query='"noise canceling headphones"'>
+          <button type="button" class="syntax-chip" data-example-mode="phrase" data-example-query='"battery life"'>
             <span>Phrase:</span>
-            <code>"noise canceling headphones"</code>
+            <code>"battery life"</code>
           </button>
-          <button type="button" class="syntax-chip" data-example-mode="proximity" data-example-query='battery NEAR/3 life'>
+          <button type="button" class="syntax-chip" data-example-mode="proximity" data-example-query="battery NEAR/3 life">
             <span>Proximity:</span>
             <code>battery NEAR/3 life</code>
           </button>
+        </div>
+      </div>
+
+      <!-- Active Reformulation Feedback Banner -->
+      <div id="search-reformulation-banner" class="reformulation-banner is-hidden" aria-live="polite">
+        <div class="reformulation-banner-row">
+          <span class="status-chip is-verified" id="search-reformulation-badge">Synonym expansion applied</span>
+          <span id="search-reformulation-detail" class="card-caption" style="margin: 0;"></span>
+        </div>
+        <div class="reformulation-banner-queries">
+          <span><strong>Original:</strong> <code id="search-original-query-echo"></code></span>
+          <span id="search-added-terms-wrap"><strong>Added:</strong> <span id="search-added-terms-chip" class="added-term-chip"></span></span>
+          <span><strong>Revised:</strong> <code id="search-revised-query-echo"></code></span>
         </div>
       </div>
     </section>
@@ -89,34 +120,19 @@
         <p id="results-summary" class="results-meta" aria-live="polite">
           Enter a query to search product reviews.
         </p>
-
-        
       </div>
 
       <!-- Search Results -->
       <div id="search-results-container">
-        <div id="search-results-list" class="results-list">
-          
-
-          
-
-          
-        </div>
-
-        <nav id="search-pagination" class="pagination" aria-label="Search results pagination">
-          <button type="button" id="pagination-prev" class="page-btn" disabled>Previous</button>
-          <button type="button" class="page-btn active" data-page-number="1" aria-current="page">1</button>
-          <button type="button" class="page-btn" data-page-number="2">2</button>
-          <button type="button" class="page-btn" data-page-number="3">3</button>
-          <button type="button" id="pagination-next" class="page-btn">Next</button>
-        </nav>
+        <div id="search-results-list" class="results-list"></div>
+        <nav id="search-pagination" class="pagination" aria-label="Search results pagination"></nav>
       </div>
 
       <!-- Loading State -->
       <div id="search-loading-state" class="state-panel is-hidden" role="status" aria-live="polite">
         <div class="spinner" aria-hidden="true"></div>
         <h2 class="state-panel-title">Searching product reviews&hellip;</h2>
-        <p class="state-panel-desc">Querying the positional index and ranking matching Amazon Electronics reviews.</p>
+        <p class="state-panel-desc">Querying the index and retrieving matching Amazon Electronics reviews.</p>
       </div>
 
       <!-- Empty State -->
@@ -146,4 +162,3 @@
   <script src="js/search.js"></script>
 </body>
 </html>
-
