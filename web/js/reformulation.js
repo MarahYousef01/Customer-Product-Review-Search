@@ -115,6 +115,46 @@
       showPreview(original, revised, added, removed);
     }
 
+    const AUTO_EXPAND_LABEL = autoExpandBtn ? autoExpandBtn.textContent.trim() : "Auto-expand query";
+    const COMPARE_LABEL = compareButton ? compareButton.textContent.trim() : "Compare results";
+
+    function setButtonLoading(button, isLoading, loadingText, defaultText) {
+      if (!button) return;
+      button.disabled = isLoading;
+      button.classList.toggle("is-loading", isLoading);
+      button.setAttribute("aria-busy", String(isLoading));
+      button.replaceChildren();
+      if (isLoading) {
+        const spinner = document.createElement("span");
+        spinner.className = "btn-spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        button.appendChild(spinner);
+        button.appendChild(document.createTextNode(loadingText));
+      } else {
+        button.textContent = defaultText;
+      }
+    }
+
+    function setStatus(message, tone) {
+      statusText.textContent = message;
+      statusText.classList.remove("reformulation-error", "reformulation-success");
+      if (tone === "error") {
+        statusText.classList.add("reformulation-error");
+      } else if (tone === "success") {
+        statusText.classList.add("reformulation-success");
+      }
+    }
+
+    function scrollToOverview() {
+      if (!overview || overview.classList.contains("is-hidden")) return;
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      overview.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+
     function clearComparison() {
       requestId++;
       originalList.replaceChildren();
@@ -122,21 +162,20 @@
       setComparisonState("initial");
       originalMeta.textContent = "Top 5 results before reformulation.";
       reformulatedMeta.textContent = "Top 5 results after reformulation.";
-      statusText.textContent = "Click Compare results to run both queries.";
-      statusText.classList.remove("reformulation-error");
-      compareButton.disabled = false;
+      setStatus("Click Compare results to run both queries.", "neutral");
+      setButtonLoading(compareButton, false, "Comparing results...", COMPARE_LABEL);
     }
 
     async function runAutoExpand() {
       const original = originalInput.value.trim();
       if (!original) {
-        statusText.textContent = "Enter an original query before auto-expanding.";
+        setStatus("Enter an original query before auto-expanding.", "error");
+        originalInput.focus();
         return;
       }
 
-      autoExpandBtn.disabled = true;
-      statusText.classList.remove("reformulation-error");
-      statusText.textContent = "Applying Controlled Synonym Expansion...";
+      setButtonLoading(autoExpandBtn, true, "Expanding query...", AUTO_EXPAND_LABEL);
+      setStatus("Expanding query using controlled synonym rules...", "neutral");
 
       try {
         const response = await fetch(
@@ -155,12 +194,11 @@
         renderRules(data);
         updatePreview();
         clearComparison();
-        statusText.textContent = data.message;
+        setStatus(data.message, data.expanded ? "success" : "neutral");
       } catch (error) {
-        statusText.textContent = error.message;
-        statusText.classList.add("reformulation-error");
+        setStatus(error.message, "error");
       } finally {
-        autoExpandBtn.disabled = false;
+        setButtonLoading(autoExpandBtn, false, "Expanding query...", AUTO_EXPAND_LABEL);
       }
     }
 
@@ -312,7 +350,7 @@
       const revised = reformulatedInput.value.trim();
 
       if (!original || !revised) {
-        statusText.textContent = "Please enter both queries.";
+        setStatus("Please enter both queries.", "error");
         if (errorMessage) errorMessage.textContent = "Both original and reformulated queries are required.";
         setComparisonState("error");
         return;
@@ -320,9 +358,9 @@
 
       clearComparison();
       const id = ++requestId;
-      compareButton.disabled = true;
+      setButtonLoading(compareButton, true, "Comparing results...", COMPARE_LABEL);
       setComparisonState("loading");
-      statusText.textContent = "Comparing search results...";
+      setStatus("Comparing search results...", "neutral");
 
       try {
         const response = await fetch("/api/reformulation/compare", {
@@ -384,16 +422,16 @@
           data.shared_documents_count + " / 5";
 
         setComparisonState("results");
-        statusText.textContent = "Comparison completed successfully.";
+        setStatus("Comparison completed successfully.", "success");
+        scrollToOverview();
       } catch (error) {
         if (id !== requestId) return;
-        statusText.textContent = error.message;
-        statusText.classList.add("reformulation-error");
+        setStatus(error.message, "error");
         if (errorMessage) errorMessage.textContent = error.message;
         setComparisonState("error");
       } finally {
         if (id === requestId) {
-          compareButton.disabled = false;
+          setButtonLoading(compareButton, false, "Comparing results...", COMPARE_LABEL);
         }
       }
     }
