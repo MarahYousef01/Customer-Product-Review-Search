@@ -29,19 +29,13 @@
       error: document.getElementById("reformulation-error-state")
     };
 
+    const AUTO_EXPAND_LABEL = autoExpandBtn ? autoExpandBtn.textContent.trim() : "Auto-expand query";
+    const COMPARE_LABEL = compareButton ? compareButton.textContent.trim() : "Compare results";
+
     let presets = [];
     let requestId = 0;
-
-    function setComparisonState(state) {
-      Object.keys(statePanels).forEach(function (key) {
-        if (statePanels[key]) {
-          statePanels[key].classList.toggle("is-hidden", key !== state);
-        }
-      });
-      const showResults = state === "results";
-      if (overview) overview.classList.toggle("is-hidden", !showResults);
-      if (comparisonSection) comparisonSection.classList.toggle("is-hidden", !showResults);
-    }
+    let isExpanding = false;
+    let isComparing = false;
 
     function getWords(text) {
       return text.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -59,6 +53,74 @@
         }
       });
       return difference;
+    }
+
+    function setComparisonState(state) {
+      Object.keys(statePanels).forEach(function (key) {
+        if (statePanels[key]) {
+          statePanels[key].classList.toggle("is-hidden", key !== state);
+        }
+      });
+      const showResults = state === "results";
+      if (overview) overview.classList.toggle("is-hidden", !showResults);
+      if (comparisonSection) comparisonSection.classList.toggle("is-hidden", !showResults);
+    }
+
+    function setButtonState(button, state, defaultText, loadingText) {
+      if (!button) return;
+      const loading = state === "loading";
+      const completed = state === "completed";
+
+      button.classList.toggle("is-loading", loading);
+      button.classList.toggle("is-completed", completed);
+      button.setAttribute("aria-busy", String(loading));
+      button.replaceChildren();
+
+      if (loading) {
+        button.disabled = true;
+        const spinner = document.createElement("span");
+        spinner.className = "btn-spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        button.appendChild(spinner);
+        button.appendChild(document.createTextNode(loadingText));
+      } else if (completed) {
+        button.disabled = false;
+        const check = document.createElement("span");
+        check.className = "btn-check";
+        check.setAttribute("aria-hidden", "true");
+        check.textContent = "✓";
+        button.appendChild(check);
+        button.appendChild(document.createTextNode(defaultText));
+      } else {
+        button.disabled = false;
+        button.textContent = defaultText;
+      }
+    }
+
+    function syncCompareButtonEnabled() {
+      if (!compareButton || isComparing) return;
+      const hasBoth = Boolean(originalInput.value.trim() && reformulatedInput.value.trim());
+      compareButton.disabled = !hasBoth;
+    }
+
+    function setStatus(message, tone) {
+      statusText.textContent = message;
+      statusText.classList.remove("reformulation-error", "reformulation-success");
+      if (tone === "error") {
+        statusText.classList.add("reformulation-error");
+      } else if (tone === "success") {
+        statusText.classList.add("reformulation-success");
+      }
+    }
+
+    function scrollToOverview() {
+      if (!overview || overview.classList.contains("is-hidden")) return;
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      overview.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start"
+      });
     }
 
     function setSourceMode(label, isAuto) {
@@ -98,7 +160,13 @@
     }
 
     function showPreview(original, revised, added, removed) {
-      baseText.textContent = revised || "Enter a reformulated query";
+      if (!revised) {
+        baseText.textContent = 'Click "Auto-expand query" or enter a reformulated query';
+        addedTerms.hidden = true;
+        removedTerms.hidden = true;
+        return;
+      }
+      baseText.textContent = revised;
       addedTerms.textContent = "+ " + added.join(" ");
       addedTerms.hidden = added.length === 0;
       removedTerms.textContent = "Removed: " + removed.join(" ");
@@ -108,73 +176,50 @@
     function updatePreview() {
       const original = originalInput.value.trim();
       const revised = reformulatedInput.value.trim();
+      if (!revised) {
+        showPreview(original, "", [], []);
+        syncCompareButtonEnabled();
+        return;
+      }
       const originalWords = getWords(original);
       const revisedWords = getWords(revised);
       const added = findDifference(originalWords, revisedWords);
       const removed = findDifference(revisedWords, originalWords);
       showPreview(original, revised, added, removed);
+      syncCompareButtonEnabled();
     }
 
-    const AUTO_EXPAND_LABEL = autoExpandBtn ? autoExpandBtn.textContent.trim() : "Auto-expand query";
-    const COMPARE_LABEL = compareButton ? compareButton.textContent.trim() : "Compare results";
-
-    function setButtonLoading(button, isLoading, loadingText, defaultText) {
-      if (!button) return;
-      button.disabled = isLoading;
-      button.classList.toggle("is-loading", isLoading);
-      button.setAttribute("aria-busy", String(isLoading));
-      button.replaceChildren();
-      if (isLoading) {
-        const spinner = document.createElement("span");
-        spinner.className = "btn-spinner";
-        spinner.setAttribute("aria-hidden", "true");
-        button.appendChild(spinner);
-        button.appendChild(document.createTextNode(loadingText));
-      } else {
-        button.textContent = defaultText;
-      }
-    }
-
-    function setStatus(message, tone) {
-      statusText.textContent = message;
-      statusText.classList.remove("reformulation-error", "reformulation-success");
-      if (tone === "error") {
-        statusText.classList.add("reformulation-error");
-      } else if (tone === "success") {
-        statusText.classList.add("reformulation-success");
-      }
-    }
-
-    function scrollToOverview() {
-      if (!overview || overview.classList.contains("is-hidden")) return;
-      const prefersReduced =
-        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      overview.scrollIntoView({
-        behavior: prefersReduced ? "auto" : "smooth",
-        block: "start"
-      });
-    }
-
-    function clearComparison() {
+    function clearComparison(resetCompareBtn) {
       requestId++;
+      isComparing = false;
       originalList.replaceChildren();
       reformulatedList.replaceChildren();
       setComparisonState("initial");
       originalMeta.textContent = "Top 5 results before reformulation.";
       reformulatedMeta.textContent = "Top 5 results after reformulation.";
-      setStatus("Click Compare results to run both queries.", "neutral");
-      setButtonLoading(compareButton, false, "Comparing results...", COMPARE_LABEL);
+      if (resetCompareBtn !== false) {
+        setButtonState(compareButton, "default", COMPARE_LABEL, "Comparing results...");
+      }
+      syncCompareButtonEnabled();
+    }
+
+    function resetAllStatesForNewQuery() {
+      setButtonState(autoExpandBtn, "default", AUTO_EXPAND_LABEL, "Expanding query...");
+      renderRules(null);
+      clearComparison(true);
     }
 
     async function runAutoExpand() {
       const original = originalInput.value.trim();
       if (!original) {
+        setButtonState(autoExpandBtn, "default", AUTO_EXPAND_LABEL, "Expanding query...");
         setStatus("Enter an original query before auto-expanding.", "error");
         originalInput.focus();
         return;
       }
 
-      setButtonLoading(autoExpandBtn, true, "Expanding query...", AUTO_EXPAND_LABEL);
+      isExpanding = true;
+      setButtonState(autoExpandBtn, "loading", AUTO_EXPAND_LABEL, "Expanding query...");
       setStatus("Expanding query using controlled synonym rules...", "neutral");
 
       try {
@@ -193,12 +238,18 @@
         setSourceMode("Automatic Synonym Expansion", true);
         renderRules(data);
         updatePreview();
-        clearComparison();
-        setStatus(data.message, data.expanded ? "success" : "neutral");
+        clearComparison(true);
+        setButtonState(autoExpandBtn, "completed", AUTO_EXPAND_LABEL, "Expanding query...");
+        setStatus(
+          data.message + ' Click "Compare results" to view side-by-side rankings.',
+          data.expanded ? "success" : "neutral"
+        );
       } catch (error) {
+        setButtonState(autoExpandBtn, "default", AUTO_EXPAND_LABEL, "Expanding query...");
         setStatus(error.message, "error");
       } finally {
-        setButtonLoading(autoExpandBtn, false, "Expanding query...", AUTO_EXPAND_LABEL);
+        isExpanding = false;
+        syncCompareButtonEnabled();
       }
     }
 
@@ -207,25 +258,30 @@
         return item.query_id === presetSelect.value;
       });
 
-      clearComparison();
+      resetAllStatesForNewQuery();
 
       if (!selected) {
         originalInput.value = "";
         reformulatedInput.value = "";
-        informationNeed.textContent = "Enter your own original query and click Auto-expand or edit manually.";
-        setSourceMode("Custom query", false);
-        renderRules(null);
+        informationNeed.textContent =
+          'Enter an original query, then click "Auto-expand query" or type a manual reformulation.';
+        setSourceMode("Awaiting reformulation", false);
         updatePreview();
+        setStatus('Enter a query and click "Auto-expand query" or type a reformulation.', "neutral");
         return;
       }
 
+      // Populate original query only; keep reformulated query empty until user acts
       originalInput.value = selected.original_query;
-      reformulatedInput.value = selected.reformulated_query;
+      reformulatedInput.value = "";
       informationNeed.textContent =
         "Information need: " + (selected.information_need || "Evaluation query.");
-      setSourceMode("Automatic Synonym Expansion", true);
-      renderRules(selected.auto_expansion);
+      setSourceMode("Awaiting reformulation", false);
       updatePreview();
+      setStatus(
+        'Click "Auto-expand query" to generate synonyms, or enter a manual reformulation.',
+        "neutral"
+      );
     }
 
     async function loadPresets() {
@@ -252,8 +308,7 @@
           selectPreset();
         }
       } catch (error) {
-        statusText.textContent = error.message;
-        statusText.classList.add("reformulation-error");
+        setStatus(error.message, "error");
       }
     }
 
@@ -350,15 +405,20 @@
       const revised = reformulatedInput.value.trim();
 
       if (!original || !revised) {
-        setStatus("Please enter both queries.", "error");
-        if (errorMessage) errorMessage.textContent = "Both original and reformulated queries are required.";
+        setButtonState(compareButton, "default", COMPARE_LABEL, "Comparing results...");
+        syncCompareButtonEnabled();
+        setStatus("Please enter both original and reformulated queries.", "error");
+        if (errorMessage) {
+          errorMessage.textContent = "Both original and reformulated queries are required.";
+        }
         setComparisonState("error");
         return;
       }
 
-      clearComparison();
+      clearComparison(false);
       const id = ++requestId;
-      setButtonLoading(compareButton, true, "Comparing results...", COMPARE_LABEL);
+      isComparing = true;
+      setButtonState(compareButton, "loading", COMPARE_LABEL, "Comparing results...");
       setComparisonState("loading");
       setStatus("Comparing search results...", "neutral");
 
@@ -402,7 +462,8 @@
           data.reformulated.total_results === 0
         ) {
           setComparisonState("empty");
-          statusText.textContent = "Neither query matched any reviews.";
+          setButtonState(compareButton, "default", COMPARE_LABEL, "Comparing results...");
+          setStatus("Neither query matched any reviews.", "neutral");
           return;
         }
 
@@ -422,16 +483,19 @@
           data.shared_documents_count + " / 5";
 
         setComparisonState("results");
+        setButtonState(compareButton, "completed", COMPARE_LABEL, "Comparing results...");
         setStatus("Comparison completed successfully.", "success");
         scrollToOverview();
       } catch (error) {
         if (id !== requestId) return;
+        setButtonState(compareButton, "default", COMPARE_LABEL, "Comparing results...");
         setStatus(error.message, "error");
         if (errorMessage) errorMessage.textContent = error.message;
         setComparisonState("error");
       } finally {
         if (id === requestId) {
-          setButtonLoading(compareButton, false, "Comparing results...", COMPARE_LABEL);
+          isComparing = false;
+          syncCompareButtonEnabled();
         }
       }
     }
@@ -445,16 +509,27 @@
     originalInput.addEventListener("input", function () {
       presetSelect.value = "";
       informationNeed.textContent = "Custom query comparison.";
-      setSourceMode("Manual Query Reformulation", false);
-      renderRules(null);
-      clearComparison();
+      if (reformulatedInput.value.trim()) {
+        setSourceMode("Manual Query Reformulation", false);
+      } else {
+        setSourceMode("Awaiting reformulation", false);
+      }
+      resetAllStatesForNewQuery();
       updatePreview();
+      setStatus('Click "Auto-expand query" or enter a manual reformulation.', "neutral");
     });
 
     reformulatedInput.addEventListener("input", function () {
-      setSourceMode("Manual Query Reformulation", false);
+      setButtonState(autoExpandBtn, "default", AUTO_EXPAND_LABEL, "Expanding query...");
       renderRules(null);
-      clearComparison();
+      clearComparison(true);
+      if (reformulatedInput.value.trim()) {
+        setSourceMode("Manual Query Reformulation", false);
+        setStatus('Click "Compare results" to run both queries.', "neutral");
+      } else {
+        setSourceMode("Awaiting reformulation", false);
+        setStatus('Click "Auto-expand query" or enter a manual reformulation.', "neutral");
+      }
       updatePreview();
     });
 

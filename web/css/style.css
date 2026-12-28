@@ -443,7 +443,52 @@ button:disabled {
 
 #auto-expand-btn,
 #compare-results-btn {
-  min-width: 192px;
+  min-width: 210px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+}
+
+#auto-expand-btn:active:not(:disabled) {
+  background-color: #e4d8be;
+  border-color: #b5975a;
+  transform: translateY(2px) scale(0.98);
+}
+
+#auto-expand-btn.is-completed {
+  background-color: #166534;
+  border-color: #14532d;
+  color: #ffffff;
+}
+
+#auto-expand-btn.is-completed:hover:not(:disabled) {
+  background-color: #14532d;
+  border-color: #0f3f22;
+}
+
+#compare-results-btn:active:not(:disabled) {
+  background-color: #7f101d;
+  border-color: #6a0c17;
+  transform: translateY(2px) scale(0.98);
+}
+
+#compare-results-btn.is-completed {
+  background-color: #5c0b16;
+  border-color: #450810;
+  color: #ffffff;
+}
+
+#compare-results-btn.is-completed:hover:not(:disabled) {
+  background-color: #4a0912;
+  border-color: #36060c;
+}
+
+.btn-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
 }
 
 .reformulation-success {
@@ -455,6 +500,16 @@ button:disabled {
   .btn-spinner,
   .spinner {
     animation-duration: 1.8s;
+  }
+
+  #auto-expand-btn,
+  #compare-results-btn {
+    transition: none;
+  }
+
+  #auto-expand-btn:active:not(:disabled),
+  #compare-results-btn:active:not(:disabled) {
+    transform: none;
   }
 }
 
