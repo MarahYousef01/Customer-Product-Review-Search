@@ -87,15 +87,42 @@ Customer-Product-Review-Search/
 
 ## 3. Setup & Running the Application
 
-### Create and activate a virtual environment (Windows PowerShell)
+### Quick Start on Windows (One-Click Launcher)
+
+Double-click **`run.bat`** in the repository root (or run `.\run.bat` in PowerShell / Command Prompt).
+
+`run.bat` automatically:
+1. Sets the working directory to the repository root.
+2. Verifies Python 3.9+ is installed.
+3. Creates `.venv` if it does not exist and installs `requirements.txt` only when needed.
+4. Verifies that required dataset and evaluation files are present.
+5. Starts FastAPI on `http://127.0.0.1:8000` (or an available port between `8001`–`8020` if `8000` is busy) and opens your default browser automatically once the server is ready.
+
+Keep the console window open while using the application, and press `Ctrl+C` to stop the server.
+
+---
+
+### Manual Startup — Windows (PowerShell)
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-### Dataset access
+### Manual Startup — macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000` in your browser.
+
+### Dataset Access
 
 The preprocessed Electronics sample (`data/processed/documents.csv`) and persisted positional index (`data/processed/positional_index.json`) are included in the repository. To regenerate from scratch from Hugging Face (`McAuley-Lab/Amazon-Reviews-2023`):
 
@@ -105,16 +132,6 @@ python src/data_quality/data_check.py
 python src/preprocessing/preprocessing.py
 python src/positional_index.py
 ```
-
-### Start the web application
-
-Run from the project root:
-
-```powershell
-python -m uvicorn app:app --reload
-```
-
-Open `http://127.0.0.1:8000` in your browser.
 
 ---
 
