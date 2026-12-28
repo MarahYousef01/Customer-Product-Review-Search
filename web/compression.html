@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index Compression — Customer Product Review Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrapper" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+      <ul id="primary-nav-list" class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search</a></li>
+        <li><a href="reformulation.html" class="nav-link">Reformulation</a></li>
+        <li><a href="text-index.html" class="nav-link">Text &amp; index</a></li>
+        <li><a href="compression.html" class="nav-link active" aria-current="page">Compression</a></li>
+        <li><a href="evaluation.html" class="nav-link">Evaluation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main section-stack">
+    <section class="page-header">
+      <h1 class="page-title">Index compression</h1>
+      <p class="page-subtitle">
+        Positional index saved as JSON, compressed with gzip, and verified for lossless restoration.
+      </p>
+      <div class="placeholder-banner" role="note">
+        <span class="placeholder-dot" aria-hidden="true"></span>
+        <span>Visual placeholders shown — connect backend compression stats to populate real sizes and ratios.</span>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-label="Compression metrics summary">
+      <article class="card kpi-card">
+        <h2 class="kpi-label">Compression ratio</h2>
+        <p id="compression-ratio-value" class="kpi-value">-- : 1</p>
+        <p class="kpi-sub">Original size / compressed size (placeholder)</p>
+      </article>
+
+      <article class="card kpi-card">
+        <h2 class="kpi-label">Space saved</h2>
+        <p id="space-saved-value" class="kpi-value">--.--%</p>
+        <p class="kpi-sub">Storage reduction percentage (placeholder)</p>
+      </article>
+
+      <article class="card kpi-card">
+        <h2 class="kpi-label">Integrity check</h2>
+        <p id="lossless-status-value" class="kpi-value">Pending</p>
+        <p id="lossless-status-detail" class="kpi-sub">Lossless restoration status — awaiting backend check</p>
+      </article>
+    </section>
+
+    <section id="size-comparison-card" class="card" aria-labelledby="size-comparison-heading">
+      <h2 id="size-comparison-heading" class="card-title">Visual size comparison</h2>
+
+      <div class="bar-group mt-4">
+        <div class="bar-header">
+          <span class="bar-label">Original index (JSON)</span>
+          <span id="original-size-value" class="bar-value">-- KB (placeholder)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Original index size placeholder" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+          <div id="original-size-bar" class="progress-fill is-gold" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-header">
+          <span class="bar-label">Compressed index (gzip)</span>
+          <span id="compressed-size-value" class="bar-value">-- KB (placeholder)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Compressed index size placeholder" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+          <div id="compressed-size-bar" class="progress-fill is-red" style="width: 35%;"></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="refresh-compression-btn" class="btn btn-secondary">Refresh metrics</button>
+        <span id="compression-status-note" class="card-caption" style="margin: 0;" aria-live="polite">
+          Bar proportions are illustrative placeholders until populated by the backend.
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Customer Product Review Search — Information Retrieval Project</span>
+    <span>Index Compression View (Frontend Prototype)</span>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/compression.js"></script>
+</body>
+</html>

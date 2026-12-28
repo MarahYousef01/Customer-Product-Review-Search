@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Customer Product Review Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrapper" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+      <ul id="primary-nav-list" class="nav-list">
+        <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search</a></li>
+        <li><a href="reformulation.html" class="nav-link">Reformulation</a></li>
+        <li><a href="text-index.html" class="nav-link">Text &amp; index</a></li>
+        <li><a href="compression.html" class="nav-link">Compression</a></li>
+        <li><a href="evaluation.html" class="nav-link">Evaluation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header">
+      <h1 class="page-title">Customer Product Review Search</h1>
+      <p class="page-subtitle">
+        Search Amazon Electronics reviews, refine your query, inspect the positional index, and evaluate retrieval performance.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="home-search-heading">
+      <h2 id="home-search-heading" class="card-title">What are you looking for?</h2>
+      <form id="home-search-form" class="home-search-form" role="search">
+        <label for="home-search-input" class="sr-only">Search Amazon Electronics customer reviews</label>
+        <input
+          type="search"
+          id="home-search-input"
+          name="q"
+          class="input-field"
+          placeholder='Try "wireless headphones battery life"'
+          autocomplete="off"
+        />
+        <button type="submit" id="home-search-btn" class="btn btn-primary">Search</button>
+      </form>
+    </section>
+
+    <section class="mt-5" aria-label="Project features">
+      <div class="grid-3">
+        <a href="search.html" id="nav-card-search" class="feature-card">
+          <h2 class="feature-card-title">Search</h2>
+          <p class="feature-card-desc">Ranked, Boolean, exact phrase, and proximity search across product reviews.</p>
+        </a>
+
+        <a href="reformulation.html" id="nav-card-reformulation" class="feature-card">
+          <h2 class="feature-card-title">Reformulation</h2>
+          <p class="feature-card-desc">Compare original and expanded queries side by side.</p>
+        </a>
+
+        <a href="text-index.html" id="nav-card-text-index" class="feature-card">
+          <h2 class="feature-card-title">Text &amp; index</h2>
+          <p class="feature-card-desc">Inspect preprocessed text, tokens, term positions, and reload checks.</p>
+        </a>
+
+        <a href="compression.html" id="nav-card-compression" class="feature-card">
+          <h2 class="feature-card-title">Compression</h2>
+          <p class="feature-card-desc">Check index file sizes, space savings, and lossless restoration.</p>
+        </a>
+
+        <a href="evaluation.html" id="nav-card-evaluation" class="feature-card">
+          <h2 class="feature-card-title">Evaluation</h2>
+          <p class="feature-card-desc">Precision@5, Recall@5, and F1@5 comparison for baseline vs. reformulated queries.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Customer Product Review Search — Information Retrieval Project</span>
+    <span>Amazon Electronics Review Collection (Frontend Prototype)</span>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text &amp; Positional Index — Customer Product Review Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrapper" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+      <ul id="primary-nav-list" class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search</a></li>
+        <li><a href="reformulation.html" class="nav-link">Reformulation</a></li>
+        <li><a href="text-index.html" class="nav-link active" aria-current="page">Text &amp; index</a></li>
+        <li><a href="compression.html" class="nav-link">Compression</a></li>
+        <li><a href="evaluation.html" class="nav-link">Evaluation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main section-stack">
+    <section class="page-header">
+      <h1 class="page-title">Text and positional index</h1>
+      <p class="page-subtitle">
+        Inspect raw customer review text, preprocessed output, normalized tokens, positional postings, and reload consistency.
+      </p>
+      <div class="placeholder-banner" role="note">
+        <span class="placeholder-dot" aria-hidden="true"></span>
+        <span>Visual placeholders shown — connect backend preprocessing and positional index modules to populate real data.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="doc-inspect-heading">
+      <h2 id="doc-inspect-heading" class="card-title">Inspect a review document</h2>
+      <form id="doc-inspect-form" class="home-search-form">
+        <label for="doc-id-input" class="sr-only">Document ID</label>
+        <input
+          type="text"
+          id="doc-id-input"
+          name="doc_id"
+          class="input-field"
+          placeholder="Enter Review Document ID (e.g., REV-001)"
+          autocomplete="off"
+        />
+        <button type="submit" id="doc-inspect-btn" class="btn btn-primary">Inspect</button>
+      </form>
+      <p id="doc-inspect-status" class="card-caption" aria-live="polite">
+        Awaiting backend connection to load document text and token positions.
+      </p>
+    </section>
+
+    <section class="grid-2" aria-label="Original text and preprocessed tokens">
+      <div class="card">
+        <h2 class="card-title">Original document text</h2>
+        <p id="original-text-content" class="card-caption" style="color: var(--text-body); font-size: 0.96rem;">
+          [Raw Amazon Electronics review text placeholder — displays the unmodified customer review before lowercasing, punctuation removal, or tokenization.]
+        </p>
+
+        <h3 class="card-label mt-4">Preprocessed text</h3>
+        <p id="preprocessed-text-content" class="mono-text" style="margin: 0; color: var(--text-muted);">
+          [preprocessed normalized review text placeholder]
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Token visualization</h2>
+        <p class="card-caption">Normalized tokens with 0-based positional indices (placeholder)</p>
+        <div id="token-list" class="token-grid" aria-label="Normalized tokens">
+          <span class="token-pill">[token_0] <span class="token-pos">0</span></span>
+          <span class="token-pill">[token_1] <span class="token-pos">1</span></span>
+          <span class="token-pill">[token_2] <span class="token-pos">2</span></span>
+          <span class="token-pill">[token_3] <span class="token-pos">3</span></span>
+          <span class="token-pill">[token_4] <span class="token-pos">4</span></span>
+          <span class="token-pill">[token_5] <span class="token-pos">5</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="positional-table-heading">
+      <h2 id="positional-table-heading" class="card-title">Positional index table</h2>
+      <div class="data-table-wrap">
+        <table id="positional-index-table" class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Term</th>
+              <th scope="col">Document: positions</th>
+            </tr>
+          </thead>
+          <tbody id="positional-index-body">
+            <tr data-placeholder="true">
+              <td><span class="term-badge">[term_1]</span></td>
+              <td class="mono-text">[REV-ID]: [pos], [REV-ID]: [pos]</td>
+            </tr>
+            <tr data-placeholder="true">
+              <td><span class="term-badge">[term_2]</span></td>
+              <td class="mono-text">[REV-ID]: [pos], [REV-ID]: [pos]</td>
+            </tr>
+            <tr data-placeholder="true">
+              <td><span class="term-badge">[term_3]</span></td>
+              <td class="mono-text">[REV-ID]: [pos]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="phrase-verification-card" class="card" aria-labelledby="phrase-test-label">
+      <h2 id="phrase-test-label" class="card-title">Phrase verification: "[phrase query placeholder]"</h2>
+      <form id="phrase-verify-form" class="home-search-form">
+        <label for="phrase-query-input" class="sr-only">Phrase query to verify</label>
+        <input
+          type="text"
+          id="phrase-query-input"
+          name="phrase"
+          class="input-field"
+          placeholder='Enter exact phrase (e.g., "battery life")'
+          autocomplete="off"
+        />
+        <button type="submit" id="phrase-verify-btn" class="btn btn-secondary">Verify reload</button>
+      </form>
+
+      <div class="phrase-verify-row">
+        <div class="phrase-group">
+          <span>Before reload</span>
+          <div id="phrase-before-reload" class="doc-badge-row">
+            <span class="doc-badge is-relevant">[REV-ID]</span>
+          </div>
+        </div>
+
+        <div class="phrase-group">
+          <span>After reload</span>
+          <div id="phrase-after-reload" class="doc-badge-row">
+            <span class="doc-badge is-relevant">[REV-ID]</span>
+          </div>
+        </div>
+
+        <span id="phrase-reload-status" class="status-chip" aria-live="polite">
+          Status: Awaiting backend verification
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Customer Product Review Search — Information Retrieval Project</span>
+    <span>Text &amp; Positional Index View (Frontend Prototype)</span>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/text-index.js"></script>
+</body>
+</html>
