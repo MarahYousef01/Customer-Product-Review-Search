@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text &amp; Positional Index — Customer Product Review Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrapper" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+      <ul id="primary-nav-list" class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search</a></li>
+        <li><a href="reformulation.html" class="nav-link">Reformulation</a></li>
+        <li><a href="text-index.html" class="nav-link active" aria-current="page">Text &amp; index</a></li>
+        <li><a href="compression.html" class="nav-link">Compression</a></li>
+        <li><a href="evaluation.html" class="nav-link">Evaluation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main section-stack">
+    <section class="page-header">
+      <h1 class="page-title">Text and positional index</h1>
+      <p class="page-subtitle">
+        Inspect raw customer review text, compare stopword settings, explore multi-document positional postings, trace exact phrase matching, and verify index reload consistency.
+      </p>
+    </section>
+
+    <!-- 1. Document Inspection -->
+    <section class="card" aria-labelledby="doc-inspect-heading">
+      <h2 id="doc-inspect-heading" class="card-title">Inspect a review document</h2>
+      <form id="doc-inspect-form" class="home-search-form">
+        <label for="doc-id-input" class="sr-only">Document ID</label>
+        <input
+          type="text"
+          id="doc-id-input"
+          name="doc_id"
+          class="input-field"
+          placeholder="Enter Document ID (e.g., R05569)"
+          autocomplete="off"
+        />
+        <button type="submit" id="doc-inspect-btn" class="btn btn-primary">Inspect</button>
+      </form>
+      <p id="doc-inspect-status" class="card-caption" aria-live="polite">
+        Enter a document ID to inspect its text, tokens, and positional index entries.
+      </p>
+    </section>
+
+    <section class="grid-2" aria-label="Original text and preprocessed tokens">
+      <div class="card">
+        <h2 class="card-title">Original document text</h2>
+        <p id="original-text-content" class="card-caption" style="color: var(--text-body); font-size: 0.96rem;"></p>
+
+        <h3 class="card-label mt-4">Preprocessed text (Ranked and Boolean Search)</h3>
+        <p id="preprocessed-text-content" class="mono-text" style="margin: 0; color: var(--text-muted);"></p>
+        <p class="card-caption">
+          Note: Original positional tokens include all lowercase alphanumeric words (including stopwords and single-letter tokens) at 0-based positions. Preprocessed tokens remove English stopwords (except <code>no</code>, <code>not</code>, <code>nor</code>, <code>never</code>), filter single-letter alphabetic tokens while preserving digits, and apply Porter stemming.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Token visualization</h2>
+        <p class="card-caption">
+          Normalized tokens with 0-based positions. Stopwords are preserved for exact phrase and proximity search.
+        </p>
+        <div id="token-list" class="token-grid" aria-label="Normalized tokens"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="positional-table-heading">
+      <h2 id="positional-table-heading" class="card-title">Document positional index entries</h2>
+      <div class="data-table-wrap">
+        <table id="positional-index-table" class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Term</th>
+              <th scope="col">Document: positions</th>
+            </tr>
+          </thead>
+          <tbody id="positional-index-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Controlled Preprocessing Comparison (Step 4) -->
+    <section id="preprocessing-compare-card" class="card" aria-labelledby="preprocessing-compare-heading">
+      <h2 id="preprocessing-compare-heading" class="card-title">Controlled preprocessing comparison: Stopwords retained vs. removed</h2>
+      <p class="card-caption">
+        Compare retaining versus removing English stopwords on a real dataset document and a user query while keeping lowercasing, contraction handling, negation preservation (<code>no</code>, <code>not</code>, <code>nor</code>, <code>never</code>), and Porter stemming fixed.
+      </p>
+
+      <form id="preprocessing-compare-form" class="query-compare-box mt-4">
+        <div>
+          <label for="compare-doc-id-input" class="card-label">Document ID</label>
+          <input type="text" id="compare-doc-id-input" class="input-field" value="R05569" placeholder="e.g., R05569" />
+        </div>
+        <div>
+          <label for="compare-query-input" class="card-label">Test query</label>
+          <input type="text" id="compare-query-input" class="input-field" value="battery of the phone is not bad" placeholder="e.g., battery of the phone is not bad" />
+        </div>
+        <div class="action-row" style="grid-column: 1 / -1; margin-top: 0;">
+          <button type="submit" id="preprocessing-compare-btn" class="btn btn-primary">Compare stopword settings</button>
+          <span id="preprocessing-compare-status" class="card-caption" style="margin: 0;" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="preprocessing-compare-results" class="mt-4 is-hidden">
+        <div class="grid-2">
+          <div class="phrase-group">
+            <span>Stopwords retained</span>
+            <p class="card-caption" id="retained-counts"></p>
+            <p class="card-label mt-4">Query tokens</p>
+            <div id="retained-query-tokens" class="token-grid"></div>
+            <p class="card-label mt-4">Matching terms</p>
+            <div id="retained-matches" class="token-grid"></div>
+            <details class="phrase-all-results">
+              <summary id="retained-doc-summary">View document tokens</summary>
+              <div id="retained-doc-tokens" class="token-grid mt-4"></div>
+            </details>
+          </div>
+
+          <div class="phrase-group">
+            <span>Stopwords removed</span>
+            <p class="card-caption" id="removed-counts"></p>
+            <p class="card-label mt-4">Query tokens</p>
+            <div id="removed-query-tokens" class="token-grid"></div>
+            <p class="card-label mt-4">Matching terms</p>
+            <div id="removed-matches" class="token-grid"></div>
+            <details class="phrase-all-results">
+              <summary id="removed-doc-summary">View document tokens</summary>
+              <div id="removed-doc-tokens" class="token-grid mt-4"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="evaluation-conclusion" id="preprocessing-compare-explanation"></div>
+      </div>
+    </section>
+
+    <!-- 3. Multi-Document Term Postings Explorer (Step 5) -->
+    <section id="term-postings-card" class="card" aria-labelledby="term-postings-heading">
+      <h2 id="term-postings-heading" class="card-title">Multi-document term postings explorer</h2>
+      <p class="card-caption">
+        Inspect actual positional postings across all matching documents in the corpus (paginated for large postings lists).
+      </p>
+
+      <form id="term-postings-form" class="home-search-form">
+        <label for="term-postings-input" class="sr-only">Term to inspect</label>
+        <input type="text" id="term-postings-input" class="input-field" value="battery" placeholder="Enter a single term (e.g., battery)" autocomplete="off" />
+        <button type="submit" id="term-postings-btn" class="btn btn-primary">Lookup postings</button>
+      </form>
+      <p id="term-postings-status" class="card-caption" aria-live="polite"></p>
+
+      <div id="term-postings-results" class="is-hidden mt-4">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Document ID</th>
+                <th scope="col">Zero-based positions</th>
+              </tr>
+            </thead>
+            <tbody id="term-postings-body"></tbody>
+          </table>
+        </div>
+        <nav id="term-postings-pagination" class="pagination" aria-label="Term postings pagination"></nav>
+      </div>
+    </section>
+
+    <!-- 4. Step-by-Step Phrase Search Trace (Step 5) -->
+    <section id="phrase-trace-card" class="card" aria-labelledby="phrase-trace-heading">
+      <h2 id="phrase-trace-heading" class="card-title">Step-by-step phrase search trace</h2>
+      <p class="card-caption">
+        Trace how the positional index processes an exact phrase: tokenization, per-term postings, candidate document intersection, and positional adjacency checks.
+      </p>
+
+      <form id="phrase-trace-form" class="home-search-form">
+        <label for="phrase-trace-input" class="sr-only">Phrase to trace</label>
+        <input type="text" id="phrase-trace-input" class="input-field" value="battery life" placeholder='Enter a phrase (e.g., battery life)' autocomplete="off" />
+        <button type="submit" id="phrase-trace-btn" class="btn btn-primary">Trace phrase</button>
+      </form>
+      <p id="phrase-trace-status" class="card-caption" aria-live="polite"></p>
+
+      <div id="phrase-trace-results" class="is-hidden mt-4">
+        <div class="trace-steps">
+          <div class="phrase-group">
+            <span>1. Normalized positional tokens</span>
+            <div id="trace-tokens" class="token-grid"></div>
+          </div>
+
+          <div class="phrase-group">
+            <span>2. Per-term postings &amp; 3. Candidate intersection</span>
+            <div id="trace-term-summary" class="mt-4"></div>
+            <p id="trace-intersection-summary" class="card-caption"></p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h3 class="card-label">4. Positional adjacency checks (sample)</h3>
+          <p id="trace-adjacency-note" class="card-caption"></p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Candidate Doc</th>
+                  <th scope="col">Term positions</th>
+                  <th scope="col">Matched start(s)</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody id="trace-adjacency-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h3 class="card-label">5. Final matching documents</h3>
+          <p id="trace-final-summary" class="phrase-result-count"></p>
+          <div id="trace-final-docs" class="doc-badge-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Phrase Reload Verification (Step 5) -->
+    <section id="phrase-verification-card" class="card" aria-labelledby="phrase-test-label">
+      <h2 id="phrase-test-label" class="card-title">Phrase reload verification</h2>
+      <form id="phrase-verify-form" class="home-search-form">
+        <label for="phrase-query-input" class="sr-only">Phrase query to verify</label>
+        <input
+          type="text"
+          id="phrase-query-input"
+          name="phrase"
+          class="input-field"
+          placeholder='Enter exact phrase (e.g., "battery life")'
+          autocomplete="off"
+        />
+        <button type="submit" id="phrase-verify-btn" class="btn btn-secondary">Verify reload</button>
+      </form>
+
+      <div class="phrase-verify-row">
+        <div class="phrase-group">
+          <span>Before reload</span>
+          <div id="phrase-before-reload" class="doc-badge-row"></div>
+        </div>
+
+        <div class="phrase-group">
+          <span>After reload</span>
+          <div id="phrase-after-reload" class="doc-badge-row"></div>
+        </div>
+
+        <span id="phrase-reload-status" class="status-chip" aria-live="polite">
+          Enter a phrase to verify index consistency.
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Customer Product Review Search — Information Retrieval Project</span>
+    <span>Text &amp; Positional Index</span>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/text-index.js"></script>
+</body>
+</html>

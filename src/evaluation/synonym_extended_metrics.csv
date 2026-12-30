@@ -1,0 +1,13 @@
+﻿query_id,run_type,query_text,retrieved_count,top5_doc_ids,relevant_retrieved_count,unjudged_count,total_judged_relevant,relevant_retrieved_doc_ids,unjudged_doc_ids,Precision@5,Recall@5_pool,F1@5
+Q1,Original,battery life,5,R05569 | R09976 | R10526 | R07914 | R08192,3,0,4,R05569 | R07914 | R08192,,0.6,0.75,0.6667
+Q1,Reformulated,battery life runtime endurance,5,R05569 | R09976 | R10526 | R07914 | R08192,3,0,4,R05569 | R07914 | R08192,,0.6,0.75,0.6667
+Q2,Original,headphones sound quality,5,R10809 | R00709 | R08477 | R04805 | R04999,3,0,8,R10809 | R08477 | R04999,,0.6,0.375,0.4615
+Q2,Reformulated,headphones sound quality audio clarity earphones headset,5,R15616 | R07629 | R00053 | R10584 | R07149,4,0,8,R15616 | R07629 | R00053 | R07149,,0.8,0.5,0.6154
+Q3,Original,laptop backpack,5,R01262 | R19904 | R00741 | R02208 | R10286,2,0,6,R02208 | R10286,,0.4,0.3333,0.3636
+Q3,Reformulated,laptop backpack notebook bag rucksack,5,R19019 | R19229 | R18258 | R10286 | R01262,4,0,6,R19019 | R19229 | R18258 | R10286,,0.8,0.6667,0.7273
+Q4,Original,phone charger,5,R05024 | R18290 | R14218 | R19421 | R14618,3,0,4,R05024 | R18290 | R19421,,0.6,0.75,0.6667
+Q4,Reformulated,phone charger smartphone mobile adapter,5,R10115 | R05024 | R18290 | R19938 | R17327,2,0,4,R05024 | R18290,,0.4,0.5,0.4444
+Q5,Original,gasoline smell,5,R00295 | R00586 | R00001 | R14994 | R10548,1,0,2,R00001,,0.2,0.5,0.2857
+Q5,Reformulated,gasoline smell fuel petrol odor scent,5,R16161 | R12106 | R00295 | R00586 | R00608,1,0,2,R00608,,0.2,0.5,0.2857
+MEAN,Original,Mean across five queries,,,,0,,,,0.48,0.5417,0.4888
+MEAN,Reformulated,Mean across five queries,,,,0,,,,0.56,0.5833,0.5479

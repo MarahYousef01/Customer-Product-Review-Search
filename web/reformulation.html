@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Query Reformulation — Customer Product Review Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrapper" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+      <ul id="primary-nav-list" class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link">Search</a></li>
+        <li><a href="reformulation.html" class="nav-link active" aria-current="page">Reformulation</a></li>
+        <li><a href="text-index.html" class="nav-link">Text &amp; index</a></li>
+        <li><a href="compression.html" class="nav-link">Compression</a></li>
+        <li><a href="evaluation.html" class="nav-link">Evaluation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header">
+      <h1 class="page-title">Query reformulation</h1>
+      <p class="page-subtitle">
+        Apply automatic Controlled Synonym Expansion or test manual query edits to see how added terms change Amazon Electronics product review rankings.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="query-pair-heading">
+      <h2 id="query-pair-heading" class="card-title">Controlled Synonym Expansion &amp; Query Comparison</h2>
+
+      <form id="reformulation-form">
+        <div class="reformulation-select-wrapper">
+          <label for="query-preset-select" class="card-label">Select an evaluation query</label>
+          <select id="query-preset-select" class="input-field">
+            <option value="">Custom query</option>
+          </select>
+          <p id="information-need" class="card-caption">
+            Choose one of the five evaluation queries or enter your own query below.
+          </p>
+        </div>
+
+        <div class="query-compare-box">
+          <div>
+            <label for="original-query-input" class="card-label">Original query</label>
+            <textarea
+              id="original-query-input"
+              rows="2"
+              class="input-field query-textarea"
+              placeholder="e.g., battery life"
+              required
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="reformulated-query-input" class="card-label">Reformulated query</label>
+            <textarea
+              id="reformulated-query-input"
+              rows="2"
+              class="input-field query-textarea"
+              placeholder='Click "Auto-expand query" or enter a manual reformulation'
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="reformulation-preview-wrapper">
+          <div class="preview-header-row">
+            <span class="card-label" style="margin: 0;">Query reformulation preview</span>
+            <span id="reformulation-source-badge" class="status-chip">Awaiting reformulation</span>
+          </div>
+
+          <div id="reformulated-query-display" class="expanded-query-preview" aria-live="polite">
+            <span id="reformulated-base-text"></span>
+            <span id="reformulated-added-terms" class="added-term-chip" hidden></span>
+            <span id="reformulated-removed-terms" class="removed-term-chip" hidden></span>
+          </div>
+
+          <div id="expansion-rules-box" class="expansion-rules-box is-hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="auto-expand-btn" class="btn btn-secondary">Auto-expand query</button>
+          <button type="submit" id="compare-results-btn" class="btn btn-primary">Compare results</button>
+          <span id="reformulation-status" class="card-caption" style="margin: 0;" aria-live="polite">
+            Select or enter a query, generate expansion, and compare results.
+          </span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Comparison UI States -->
+    <section id="reformulation-initial-state" class="state-panel mt-5" role="status" aria-live="polite">
+      <h2 class="state-panel-title">Ready to compare rankings</h2>
+      <p class="state-panel-desc">
+        Choose an evaluation preset or enter an original query, click <strong>Auto-expand query</strong> (or edit manually), then click <strong>Compare results</strong> to inspect side-by-side Top-5 rankings.
+      </p>
+    </section>
+
+    <section id="reformulation-loading-state" class="state-panel mt-5 is-hidden" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 class="state-panel-title">Comparing query rankings&hellip;</h2>
+      <p class="state-panel-desc">Running TF-IDF cosine retrieval for both the original and reformulated queries.</p>
+    </section>
+
+    <section id="reformulation-empty-state" class="state-panel mt-5 is-hidden" role="status" aria-live="polite">
+      <h2 class="state-panel-title">No matching reviews found</h2>
+      <p class="state-panel-desc">
+        Neither the original nor the reformulated query matched any reviews in the collection. Try different Electronics review terms.
+      </p>
+    </section>
+
+    <section id="reformulation-error-state" class="state-panel is-error mt-5 is-hidden" role="alert">
+      <h2 class="state-panel-title">Unable to compare queries</h2>
+      <p id="reformulation-error-message" class="state-panel-desc">
+        Please check both query fields and try again.
+      </p>
+    </section>
+
+    <section id="comparison-overview" class="card mt-5 is-hidden">
+      <h2 class="card-title">Comparison overview</h2>
+
+      <div class="reformulation-stats">
+        <div class="reformulation-stat">
+          <span class="card-label">Original matches</span>
+          <strong id="original-match-count">0</strong>
+        </div>
+
+        <div class="reformulation-stat">
+          <span class="card-label">Reformulated matches</span>
+          <strong id="reformulated-match-count">0</strong>
+        </div>
+
+        <div class="reformulation-stat">
+          <span class="card-label">Shared Top 5 documents</span>
+          <strong id="shared-documents-count">0</strong>
+        </div>
+      </div>
+
+      <p class="card-caption">
+        Query reformulation may improve retrieval, leave rankings unchanged, or introduce query drift.
+        Higher similarity scores or rank movements do not by themselves guarantee relevance — use the
+        <a href="evaluation.html" style="color: var(--accent-red); text-decoration: underline;">Evaluation</a>
+        page to inspect judged relevance metrics.
+      </p>
+    </section>
+
+    <section id="comparison-section" class="grid-2 mt-5 is-hidden" aria-label="Side-by-side result comparison">
+      <div class="card">
+        <h2 class="card-title">Original query results</h2>
+        <p class="card-caption" id="original-results-meta">Top 5 results before reformulation.</p>
+        <ol id="original-results-list" class="comparison-list"></ol>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Reformulated query results</h2>
+        <p class="card-caption" id="reformulated-results-meta">Top 5 results after reformulation.</p>
+        <ol id="reformulated-results-list" class="comparison-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Customer Product Review Search — Information Retrieval Project</span>
+    <span>Query Reformulation</span>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/reformulation.js?v=3"></script>
+</body>
+</html>

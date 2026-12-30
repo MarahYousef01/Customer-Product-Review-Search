@@ -1,0 +1,51 @@
+﻿query_id,run_type,query_text,rank,doc_id,title,similarity_score,is_judged,is_judged_relevant,relevance_status
+Q1,Original,battery life,1,R05569,Best battery life of any I’ve had.,0.6966,1,1,Relevant
+Q1,Original,battery life,2,R09976,The battery life,0.6825,1,0,Non-relevant
+Q1,Original,battery life,3,R10526,Long battery life,0.6386,1,0,Non-relevant
+Q1,Original,battery life,4,R07914,Five Stars,0.5975,1,1,Relevant
+Q1,Original,battery life,5,R08192,Great buy,0.5781,1,1,Relevant
+Q1,Reformulated,battery life runtime endurance,1,R05569,Best battery life of any I’ve had.,0.2737,1,1,Relevant
+Q1,Reformulated,battery life runtime endurance,2,R09976,The battery life,0.2681,1,0,Non-relevant
+Q1,Reformulated,battery life runtime endurance,3,R10526,Long battery life,0.2509,1,0,Non-relevant
+Q1,Reformulated,battery life runtime endurance,4,R07914,Five Stars,0.2348,1,1,Relevant
+Q1,Reformulated,battery life runtime endurance,5,R08192,Great buy,0.2271,1,1,Relevant
+Q2,Original,headphones sound quality,1,R10809,Great headphones,0.7301,1,1,Relevant
+Q2,Original,headphones sound quality,2,R00709,Headphones,0.6745,1,0,Non-relevant
+Q2,Original,headphones sound quality,3,R08477,Good headphones for work.,0.6532,1,1,Relevant
+Q2,Original,headphones sound quality,4,R04805,👍🏿,0.6413,1,0,Non-relevant
+Q2,Original,headphones sound quality,5,R04999,great headphones,0.6168,1,1,Relevant
+Q2,Reformulated,headphones sound quality audio clarity earphones headset,1,R15616,Great set of Headphones,0.5078,0,0,Unjudged
+Q2,Reformulated,headphones sound quality audio clarity earphones headset,2,R07629,Four Stars,0.4626,0,0,Unjudged
+Q2,Reformulated,headphones sound quality audio clarity earphones headset,3,R00053,Great headsets,0.44,0,0,Unjudged
+Q2,Reformulated,headphones sound quality audio clarity earphones headset,4,R10584,Five Stars,0.3971,0,0,Unjudged
+Q2,Reformulated,headphones sound quality audio clarity earphones headset,5,R07149,Love those earphones,0.3926,0,0,Unjudged
+Q3,Original,laptop backpack,1,R01262,Great Backpack!,0.7228,1,0,Non-relevant
+Q3,Original,laptop backpack,2,R19904,Great,0.6506,1,0,Non-relevant
+Q3,Original,laptop backpack,3,R00741,Great Backpack,0.6358,1,0,Non-relevant
+Q3,Original,laptop backpack,4,R02208,Sturdy backpack,0.613,1,1,Relevant
+Q3,Original,laptop backpack,5,R10286,Lightweight and Gets the Job Done,0.6027,1,1,Relevant
+Q3,Reformulated,laptop backpack notebook bag rucksack,1,R19019,This laptop bag is easy to carry,0.4013,0,0,Unjudged
+Q3,Reformulated,laptop backpack notebook bag rucksack,2,R19229,Good quality and great-looking canvas backpack,0.3489,0,0,Unjudged
+Q3,Reformulated,laptop backpack notebook bag rucksack,3,R18258,Great Laptop Bag,0.3394,0,0,Unjudged
+Q3,Reformulated,laptop backpack notebook bag rucksack,4,R10286,Lightweight and Gets the Job Done,0.3372,1,1,Relevant
+Q3,Reformulated,laptop backpack notebook bag rucksack,5,R01262,Great Backpack!,0.3314,1,0,Non-relevant
+Q4,Original,phone charger,1,R05024,Phone charger,0.7237,1,1,Relevant
+Q4,Original,phone charger,2,R18290,Great Charger,0.6893,1,1,Relevant
+Q4,Original,phone charger,3,R14218,Works like a charm and a lot less expensive than apple charger,0.6195,1,0,Non-relevant
+Q4,Original,phone charger,4,R19421,Perfect charger for iPhone.,0.6069,1,1,Relevant
+Q4,Original,phone charger,5,R14618,Works great!,0.5987,1,0,Non-relevant
+Q4,Reformulated,phone charger smartphone mobile adapter,1,R10115,It has a mobile app?,0.5147,0,0,Unjudged
+Q4,Reformulated,phone charger smartphone mobile adapter,2,R05024,Phone charger,0.3621,1,1,Relevant
+Q4,Reformulated,phone charger smartphone mobile adapter,3,R18290,Great Charger,0.3449,1,1,Relevant
+Q4,Reformulated,phone charger smartphone mobile adapter,4,R19938,Exactly like my actual dell charger but a fraction of the price!,0.3325,0,0,Unjudged
+Q4,Reformulated,phone charger smartphone mobile adapter,5,R17327,Produces great sound quality!,0.3277,0,0,Unjudged
+Q5,Original,gasoline smell,1,R00295,Nice cover for my Kindle,0.3876,1,0,Non-relevant
+Q5,Original,gasoline smell,2,R00586,carry bag set,0.3643,1,0,Non-relevant
+Q5,Original,gasoline smell,3,R00001,Smells like gasoline! Going back!,0.327,1,1,Relevant
+Q5,Original,gasoline smell,4,R14994,doesn't fit Kindle keyboard,0.2821,1,0,Non-relevant
+Q5,Original,gasoline smell,5,R10548,Five Stars,0.2777,1,0,Non-relevant
+Q5,Reformulated,gasoline smell fuel petrol odor scent,1,R16161,Don't Buy,0.3919,0,0,Unjudged
+Q5,Reformulated,gasoline smell fuel petrol odor scent,2,R12106,Beautiful,0.2671,0,0,Unjudged
+Q5,Reformulated,gasoline smell fuel petrol odor scent,3,R00295,Nice cover for my Kindle,0.2398,1,0,Non-relevant
+Q5,Reformulated,gasoline smell fuel petrol odor scent,4,R00586,carry bag set,0.2254,1,0,Non-relevant
+Q5,Reformulated,gasoline smell fuel petrol odor scent,5,R00608,computer carry bag,0.22,0,0,Unjudged

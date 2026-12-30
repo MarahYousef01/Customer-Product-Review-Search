@@ -2,3 +2,5 @@ pandas
 nltk
 scikit-learn
 certifi
+fastapi
+uvicorn

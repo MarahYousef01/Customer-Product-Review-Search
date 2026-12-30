@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — Customer Product Review Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrapper" aria-label="Primary navigation">
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+      <ul id="primary-nav-list" class="nav-list">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="search.html" class="nav-link active" aria-current="page">Search</a></li>
+        <li><a href="reformulation.html" class="nav-link">Reformulation</a></li>
+        <li><a href="text-index.html" class="nav-link">Text &amp; index</a></li>
+        <li><a href="compression.html" class="nav-link">Compression</a></li>
+        <li><a href="evaluation.html" class="nav-link">Evaluation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="page-header">
+      <h1 class="page-title">Search product reviews</h1>
+      <p class="page-subtitle">
+        Query Amazon Electronics customer reviews using Ranked, Boolean, Exact Phrase, or Proximity retrieval.
+      </p>
+    </section>
+
+    <section aria-label="Search controls">
+      <form id="search-form" class="search-bar-shell" role="search">
+        <label for="search-query-input" class="sr-only">Enter product review query</label>
+        <input
+          type="search"
+          id="search-query-input"
+          name="q"
+          class="search-bar-input"
+          placeholder='Try "wireless headphones battery life"'
+          autocomplete="off"
+        />
+        <button type="submit" id="search-submit-btn" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="search-options-bar">
+        <div id="search-mode-group" class="mode-pills" role="group" aria-label="Search modes">
+          <button type="button" id="mode-ranked" class="pill-btn active" data-search-mode="ranked" aria-pressed="true">Ranked</button>
+          <button type="button" id="mode-boolean" class="pill-btn" data-search-mode="boolean" aria-pressed="false">Boolean</button>
+          <button type="button" id="mode-phrase" class="pill-btn" data-search-mode="phrase" aria-pressed="false">Exact phrase</button>
+          <button type="button" id="mode-proximity" class="pill-btn" data-search-mode="proximity" aria-pressed="false">Proximity</button>
+        </div>
+
+        <div id="ranked-options-group" class="ranked-controls" aria-label="Ranked search options">
+          <label for="search-top-k" class="control-inline-label">
+            <span>Top-K:</span>
+            <select id="search-top-k" class="compact-select" aria-label="Select ranked retrieval cutoff Top-K">
+              <option value="5">Top 5</option>
+              <option value="10" selected>Top 10</option>
+              <option value="20">Top 20</option>
+              <option value="50">Top 50</option>
+            </select>
+          </label>
+
+          <label for="search-reformulate-toggle" class="toggle-pill" id="reformulate-toggle-label">
+            <input type="checkbox" id="search-reformulate-toggle" />
+            <span>Automatic synonym expansion</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="query-syntax-examples" class="syntax-box">
+        <div class="syntax-header">
+          <h2 class="syntax-title">Query syntax examples</h2>
+          <span id="search-mode-hint" class="card-caption" style="margin: 0;">Ranked search uses TF-IDF and Cosine Similarity.</span>
+        </div>
+        <div class="syntax-chips">
+          <button type="button" class="syntax-chip" data-example-mode="ranked" data-example-query="wireless headphones battery life">
+            <span>Ranked:</span>
+            <code>wireless headphones battery life</code>
+          </button>
+          <button type="button" class="syntax-chip" data-example-mode="boolean" data-example-query="bluetooth AND speaker AND NOT static">
+            <span>Boolean:</span>
+            <code>bluetooth AND speaker AND NOT static</code>
+          </button>
+          <button type="button" class="syntax-chip" data-example-mode="phrase" data-example-query='"battery life"'>
+            <span>Phrase:</span>
+            <code>"battery life"</code>
+          </button>
+          <button type="button" class="syntax-chip" data-example-mode="proximity" data-example-query="battery NEAR/3 life">
+            <span>Proximity:</span>
+            <code>battery NEAR/3 life</code>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Reformulation Feedback Banner -->
+      <div id="search-reformulation-banner" class="reformulation-banner is-hidden" aria-live="polite">
+        <div class="reformulation-banner-row">
+          <span class="status-chip is-verified" id="search-reformulation-badge">Synonym expansion applied</span>
+          <span id="search-reformulation-detail" class="card-caption" style="margin: 0;"></span>
+        </div>
+        <div class="reformulation-banner-queries">
+          <span><strong>Original:</strong> <code id="search-original-query-echo"></code></span>
+          <span id="search-added-terms-wrap"><strong>Added:</strong> <span id="search-added-terms-chip" class="added-term-chip"></span></span>
+          <span><strong>Revised:</strong> <code id="search-revised-query-echo"></code></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Search results">
+      <div class="results-toolbar">
+        <p id="results-summary" class="results-meta" aria-live="polite">
+          Enter a query to search product reviews.
+        </p>
+      </div>
+
+      <!-- Search Results -->
+      <div id="search-results-container">
+        <div id="search-results-list" class="results-list"></div>
+        <nav id="search-pagination" class="pagination" aria-label="Search results pagination"></nav>
+      </div>
+
+      <!-- Loading State -->
+      <div id="search-loading-state" class="state-panel is-hidden" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 class="state-panel-title">Searching product reviews&hellip;</h2>
+        <p class="state-panel-desc">Querying the index and retrieving matching Amazon Electronics reviews.</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="search-empty-state" class="state-panel is-hidden" role="status" aria-live="polite">
+        <h2 class="state-panel-title">No matching product reviews found</h2>
+        <p class="state-panel-desc">
+          Try broadening your query, switching to Ranked mode, or checking your Boolean and proximity syntax.
+        </p>
+      </div>
+
+      <!-- Error State -->
+      <div id="search-error-state" class="state-panel is-error is-hidden" role="alert">
+        <h2 class="state-panel-title">Unable to complete search request</h2>
+        <p id="search-error-message" class="state-panel-desc">
+          Please check your query syntax and try again.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Customer Product Review Search — Information Retrieval Project</span>
+    <span>Search Interface</span>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
